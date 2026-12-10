@@ -62,39 +62,26 @@
                     <button onclick="copyShareUrl()" class="px-3 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition flex items-center gap-1.5 shadow-lg shadow-blue-900/30">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
                         현재 설정 링크 공유
-                    </button>
-                    <button onclick="resetLocalData()" class="px-2.5 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-rose-950/60 text-slate-400 hover:text-rose-300 rounded-xl border border-slate-700 transition" title="저장된 입력값 초기화">
-                        초기화
-                    </button>
-                </div>
-            </div>
-
-            <!-- 토스트 메시지 박스 (alert 대체) -->
-            <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-800 border border-blue-500/50 text-white text-xs font-bold shadow-2xl flex items-center gap-2 transition-all">
-                <span class="text-blue-400">✔</span>
-                <span id="toast-message">링크가 클립보드에 복사되었습니다.</span>
-            </div>
-
-            <!-- 종목 선택 탭 버튼 (5종목 반응형 그리드/플렉스) -->
-            <div class="flex flex-wrap gap-1.5 p-1.5 bg-slate-900 rounded-2xl border border-slate-800 w-full">
-                <button id="btn-LS" onclick="selectStock('LS')" class="flex-1 min-w-[115px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-active flex flex-col sm:flex-row items-center justify-center gap-1">
-                    <span>LS ELECTRIC</span>
+            <!-- 종목 선택 탭 버튼 (모바일 2열 · 태블릿/PC 5열 반응형 그리드) -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 bg-slate-900 rounded-2xl border border-slate-800 w-full">
+                <button id="btn-LS" onclick="selectStock('LS')" class="px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-active flex flex-col items-center justify-center gap-1">
+                    <span class="truncate max-w-full">LS ELECTRIC</span>
                     <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-400/30 text-amber-200 border border-amber-400/40">보유·단기</span>
                 </button>
-                <button id="btn-GAON" onclick="selectStock('GAON')" class="flex-1 min-w-[115px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col sm:flex-row items-center justify-center gap-1">
-                    <span>가온전선</span>
+                <button id="btn-GAON" onclick="selectStock('GAON')" class="px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col items-center justify-center gap-1">
+                    <span class="truncate max-w-full">가온전선</span>
                     <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-400/30 text-amber-200 border border-amber-400/40">보유·단기</span>
                 </button>
-                <button id="btn-SK" onclick="selectStock('SK')" class="flex-1 min-w-[110px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col sm:flex-row items-center justify-center gap-1">
-                    <span>SK스퀘어</span>
+                <button id="btn-SK" onclick="selectStock('SK')" class="px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col items-center justify-center gap-1">
+                    <span class="truncate max-w-full">SK스퀘어</span>
                     <span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/30 text-indigo-200">중기</span>
                 </button>
-                <button id="btn-DOOSAN" onclick="selectStock('DOOSAN')" class="flex-1 min-w-[110px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col sm:flex-row items-center justify-center gap-1">
-                    <span>두산</span>
+                <button id="btn-DOOSAN" onclick="selectStock('DOOSAN')" class="px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col items-center justify-center gap-1">
+                    <span class="truncate max-w-full">두산</span>
                     <span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/30 text-indigo-200">중기</span>
                 </button>
-                <button id="btn-CELL" onclick="selectStock('CELL')" class="flex-1 min-w-[110px] px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col sm:flex-row items-center justify-center gap-1">
-                    <span>셀트리온</span>
+                <button id="btn-CELL" onclick="selectStock('CELL')" class="col-span-2 sm:col-span-1 px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col items-center justify-center gap-1">
+                    <span class="truncate max-w-full">셀트리온</span>
                     <span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/30 text-indigo-200">중기</span>
                 </button>
             </div>
@@ -102,46 +89,59 @@
 
         <!-- 종목 요약 & 현재가 카드 -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="glass-card rounded-2xl p-5 md:col-span-2 flex flex-col justify-between">
-                <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="glass-card rounded-2xl p-4 sm:p-5 md:col-span-2 flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h2 id="stock-name" class="text-2xl font-black text-white">LS ELECTRIC</h2>
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            <h2 id="stock-name" class="text-xl sm:text-2xl font-black text-white">LS ELECTRIC</h2>
                             <span id="stock-code" class="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">010120</span>
-                            <span id="holding-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">💼 현재 보유 중</span>
-                            <span id="horizon-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">단기 트레이딩 (1~2주)</span>
+                            <span id="holding-badge" class="text-[11px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">💼 현재 보유 중</span>
+                            <span id="horizon-badge" class="text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">단기 트레이딩 (1~2주)</span>
                         </div>
-                        <p id="stock-tag" class="text-sm text-blue-400 font-medium mt-1.5">안정형 주도주 · 기관/외국인 양매수 추세</p>
+                        <p id="stock-tag" class="text-xs sm:text-sm text-blue-400 font-medium mt-1.5 leading-snug">안정형 주도주 · 기관/외국인 양매수 추세</p>
                     </div>
-                    <div class="text-right">
-                        <div class="text-xs text-slate-400 mb-0.5">12/2 마감 종가</div>
+                    <div class="flex sm:flex-col items-baseline sm:items-end justify-between sm:justify-start bg-slate-900/50 sm:bg-transparent px-3 py-2 sm:p-0 rounded-xl border border-slate-800 sm:border-none">
+                        <div class="text-xs text-slate-400 sm:mb-0.5">12/2 마감 종가</div>
                         <div class="flex items-baseline justify-end gap-2">
-                            <span id="close-price" class="text-2xl sm:text-3xl font-black text-white">151,700원</span>
-                            <span id="close-change" class="text-sm font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-lg">+7.36%</span>
+                            <span id="close-price" class="text-xl sm:text-3xl font-black text-white">151,700원</span>
+                            <span id="close-change" class="text-xs sm:text-sm font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-lg">+7.36%</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- 가격 레인지 시각적 게이지 바 -->
-                <div class="mt-6 pt-5 border-t border-slate-700/60">
-                    <div class="flex justify-between text-xs font-semibold text-slate-400 mb-2">
+                <div class="mt-5 pt-4 border-t border-slate-700/60">
+                    <div class="hidden sm:flex justify-between text-xs font-semibold text-slate-400 mb-2">
                         <span id="label-bar-stop">이탈 방어선 (손절/익절보호)</span>
                         <span id="label-bar-entry">추가매수 / 지지구간</span>
                         <span>1차 목표 (분할익절)</span>
                         <span>2차 목표 (슈팅)</span>
                     </div>
-                    <div class="relative h-5 bg-slate-800 rounded-full overflow-hidden flex items-center p-1">
+                    <div class="relative h-4 sm:h-5 bg-slate-800 rounded-full overflow-hidden flex items-center p-1">
                         <!-- 구간 컬러 바 -->
                         <div id="bar-stop" class="h-full bg-rose-500/80 rounded-l-full transition-all duration-500" style="width: 22%;"></div>
                         <div id="bar-entry" class="h-full bg-amber-400/90 mx-0.5 transition-all duration-500" style="width: 23%;"></div>
                         <div id="bar-t1" class="h-full bg-emerald-400/90 mr-0.5 transition-all duration-500" style="width: 28%;"></div>
                         <div id="bar-t2" class="h-full bg-blue-500/90 rounded-r-full transition-all duration-500" style="width: 27%;"></div>
                     </div>
-                    <div class="flex justify-between text-xs font-mono font-bold mt-2">
-                        <span id="range-stop" class="text-rose-400">141,000</span>
-                        <span id="range-entry" class="text-amber-300">145,000~149,000</span>
-                        <span id="range-t1" class="text-emerald-400">165,000</span>
-                        <span id="range-t2" class="text-blue-400">175,000</span>
+                    <!-- 모바일 2x2 그리드 / PC 가로 4열 가격 표시 (겹침 방지) -->
+                    <div class="grid grid-cols-2 sm:flex sm:justify-between gap-2 text-xs font-mono font-bold mt-2.5">
+                        <div class="bg-slate-900/60 sm:bg-transparent px-2.5 py-1.5 sm:p-0 rounded-lg">
+                            <span class="block sm:hidden text-[10px] font-sans text-slate-400">방어/손절선</span>
+                            <span id="range-stop" class="text-rose-400">141,000</span>
+                        </div>
+                        <div class="bg-slate-900/60 sm:bg-transparent px-2.5 py-1.5 sm:p-0 rounded-lg">
+                            <span class="block sm:hidden text-[10px] font-sans text-slate-400">지지/진입구간</span>
+                            <span id="range-entry" class="text-amber-300 break-all">145,000~149,000</span>
+                        </div>
+                        <div class="bg-slate-900/60 sm:bg-transparent px-2.5 py-1.5 sm:p-0 rounded-lg">
+                            <span class="block sm:hidden text-[10px] font-sans text-slate-400">1차 목표가</span>
+                            <span id="range-t1" class="text-emerald-400">165,000</span>
+                        </div>
+                        <div class="bg-slate-900/60 sm:bg-transparent px-2.5 py-1.5 sm:p-0 rounded-lg sm:text-right">
+                            <span class="block sm:hidden text-[10px] font-sans text-slate-400">2차 목표가</span>
+                            <span id="range-t2" class="text-blue-400">175,000</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -281,9 +281,9 @@
                     </div>
 
                     <!-- 진입 기준 선택 토글 -->
-                    <div class="flex items-center justify-between pt-1">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
                         <span class="text-xs text-slate-400">매수 단가 기준:</span>
-                        <div class="flex gap-2">
+                        <div class="flex flex-col xs:flex-row sm:flex-row gap-2">
                             <label class="inline-flex items-center cursor-pointer">
                                 <input type="radio" name="entry-mode" value="pullback" checked onchange="calculateSimulation()" class="accent-blue-500">
                                 <span id="radio-pullback-label" class="ml-1.5 text-xs font-semibold text-amber-300">눌림목 평균 (147,000원)</span>
@@ -293,6 +293,30 @@
                                 <span id="radio-close-label" class="ml-1.5 text-xs font-semibold text-slate-300">전일 종가 (151,700원)</span>
                             </label>
                         </div>
+                    </div>
+                </div>
+
+                <!-- 시뮬레이션 결과 박스 -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                    <div class="bg-slate-800/70 p-3 sm:p-3.5 rounded-xl border border-slate-700/50">
+                        <div id="sim-shares-label" class="text-[11px] sm:text-xs text-slate-400">보유 수량</div>
+                        <div id="sim-shares" class="text-base sm:text-lg font-black text-white mt-1 break-all">30주</div>
+                        <div id="sim-actual-cost" class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 break-all">매수원금 4,140,000원</div>
+                    </div>
+                    <div class="bg-emerald-950/40 p-3 sm:p-3.5 rounded-xl border border-emerald-500/30">
+                        <div class="text-[11px] sm:text-xs text-emerald-300">1차 목표 도달 시</div>
+                        <div id="sim-t1-profit" class="text-base sm:text-lg font-black text-emerald-400 mt-1 break-all">+810,000원</div>
+                        <div id="sim-t1-pct" class="text-[10px] sm:text-[11px] text-emerald-300/80 mt-0.5">+19.57%</div>
+                    </div>
+                    <div class="bg-blue-950/40 p-3 sm:p-3.5 rounded-xl border border-blue-500/30">
+                        <div class="text-[11px] sm:text-xs text-blue-300">2차 목표 도달 시</div>
+                        <div id="sim-t2-profit" class="text-base sm:text-lg font-black text-blue-400 mt-1 break-all">+1,110,000원</div>
+                        <div id="sim-t2-pct" class="text-[10px] sm:text-[11px] text-blue-300/80 mt-0.5">+26.81%</div>
+                    </div>
+                    <div class="bg-rose-950/40 p-3 sm:p-3.5 rounded-xl border border-rose-500/30">
+                        <div id="sim-stop-label" class="text-[11px] sm:text-xs text-rose-300">방어선 이탈 시</div>
+                        <div id="sim-stop-loss" class="text-base sm:text-lg font-black text-rose-400 mt-1 break-all">+90,000원</div>
+                        <div id="sim-stop-pct" class="text-[10px] sm:text-[11px] text-rose-300/80 mt-0.5">+2.17%</div>
                     </div>
                 </div>
 
@@ -374,18 +398,8 @@
 
                 <!-- 체크리스트 인터랙션 -->
                 <div class="pt-3 border-t border-slate-700/60">
-                    <div class="text-xs font-bold text-slate-300 mb-2">✅ 매수 전 최종 체크리스트</div>
-                    <div id="checklist-container" class="space-y-1.5">
-                        <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer hover:text-slate-200">
-                            <input type="checkbox" class="rounded accent-blue-500 w-3.5 h-3.5">
-                            <span>오전 9시 20분 전까지 추격 매수 참았는가?</span>
-                        </label>
-                        <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer hover:text-slate-200">
-                            <input type="checkbox" class="rounded accent-blue-500 w-3.5 h-3.5">
-                            <span>전력기기/전선 섹터(대원전선·산일전기) 동반 수급 확인했는가?</span>
-                        </label>
-                    <!-- 체크리스트 동적 렌더링 -->
-                    <div id="checklist-container" class="space-y-1.5">
+                    <div class="text-xs font-bold text-slate-300 mb-2">✅ 매매 전 최종 체크리스트</div>
+                    <div id="checklist-container" class="space-y-2">
                     </div>
                 </div>
             </div>
@@ -734,11 +748,11 @@
             const allKeys = ['LS', 'GAON', 'SK', 'DOOSAN', 'CELL'];
             allKeys.forEach(k => {
                 const btn = document.getElementById(`btn-${k}`);
-                const minW = STOCK_DATA[k].isHolding ? 'min-w-[115px]' : 'min-w-[110px]';
+                const colSpan = (k === 'CELL') ? 'col-span-2 sm:col-span-1' : '';
                 if (k === key) {
-                    btn.className = `flex-1 ${minW} px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-active flex flex-col sm:flex-row items-center justify-center gap-1`;
+                    btn.className = `${colSpan} px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-active flex flex-col items-center justify-center gap-1`;
                 } else {
-                    btn.className = `flex-1 ${minW} px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col sm:flex-row items-center justify-center gap-1`;
+                    btn.className = `${colSpan} px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col items-center justify-center gap-1`;
                 }
             });
 
@@ -953,30 +967,30 @@
 
             if (data.isHolding) {
                 planEl.innerHTML = `
-                    <li class="flex items-center justify-between py-1 border-b border-slate-800/80">
+                    <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 py-1.5 border-b border-slate-800/80">
                         <span>1차 분할 익절 (보유량의 50% · ${formatNum(halfShares1)}주)</span>
                         <span class="font-mono font-bold text-emerald-400">${formatNum(data.t1)}원 도달 시 수익 실현</span>
                     </li>
-                    <li class="flex items-center justify-between py-1 border-b border-slate-800/80">
+                    <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 py-1.5 border-b border-slate-800/80">
                         <span>2차 최종 익절 (잔여 50% · ${formatNum(halfShares2)}주)</span>
                         <span class="font-mono font-bold text-blue-400">${formatNum(data.t2)}원 슈팅 시 전량 정리</span>
                     </li>
-                    <li class="flex items-center justify-between py-1">
+                    <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 py-1.5">
                         <span>이익 보호선 (전량 정리 마지노선)</span>
                         <span class="font-mono font-bold text-rose-400">${formatNum(data.stop)}원 종가 이탈 시 정리</span>
                     </li>
                 `;
             } else {
                 planEl.innerHTML = `
-                    <li class="flex items-center justify-between py-1 border-b border-slate-800/80">
+                    <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 py-1.5 border-b border-slate-800/80">
                         <span>1차 매수 (비중 50% · ${formatNum(halfShares1)}주)</span>
                         <span class="font-mono font-bold text-amber-300">${formatNum(data.entryHigh)}원 부근 지지 확인 시</span>
                     </li>
-                    <li class="flex items-center justify-between py-1 border-b border-slate-800/80">
+                    <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 py-1.5 border-b border-slate-800/80">
                         <span>2차 매수 (비중 50% · ${formatNum(halfShares2)}주)</span>
                         <span class="font-mono font-bold text-amber-300">${formatNum(data.entryLow)}원 추가 눌림 시</span>
                     </li>
-                    <li class="flex items-center justify-between py-1">
+                    <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 py-1.5">
                         <span>익절 전략 (50% / 50% 분할)</span>
                         <span class="font-mono font-bold text-emerald-400">${formatNum(data.t1)}원 절반 익절 → ${formatNum(data.t2)}원 전량</span>
                     </li>
