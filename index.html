@@ -62,28 +62,18 @@
                     <button onclick="copyShareUrl()" class="px-3 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition flex items-center gap-1.5 shadow-lg shadow-blue-900/30">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
                         현재 설정 링크 공유
-            <!-- 종목 선택 탭 버튼 (모바일 2열 · 태블릿/PC 5열 반응형 그리드) -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 bg-slate-900 rounded-2xl border border-slate-800 w-full">
-                <button id="btn-LS" onclick="selectStock('LS')" class="px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-active flex flex-col items-center justify-center gap-1">
-                    <span class="truncate max-w-full">LS ELECTRIC</span>
-                    <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-400/30 text-amber-200 border border-amber-400/40">보유·단기</span>
-                </button>
-                <button id="btn-GAON" onclick="selectStock('GAON')" class="px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col items-center justify-center gap-1">
-                    <span class="truncate max-w-full">가온전선</span>
-                    <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-400/30 text-amber-200 border border-amber-400/40">보유·단기</span>
-                </button>
-                <button id="btn-SK" onclick="selectStock('SK')" class="px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col items-center justify-center gap-1">
-                    <span class="truncate max-w-full">SK스퀘어</span>
-                    <span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/30 text-indigo-200">중기</span>
-                </button>
-                <button id="btn-DOOSAN" onclick="selectStock('DOOSAN')" class="px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col items-center justify-center gap-1">
-                    <span class="truncate max-w-full">두산</span>
-                    <span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/30 text-indigo-200">중기</span>
-                </button>
-                <button id="btn-CELL" onclick="selectStock('CELL')" class="col-span-2 sm:col-span-1 px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col items-center justify-center gap-1">
-                    <span class="truncate max-w-full">셀트리온</span>
-                    <span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/30 text-indigo-200">중기</span>
-                </button>
+                    </button>
+                    <button onclick="openAddModal()" class="px-3 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition flex items-center gap-1 shadow-lg shadow-emerald-900/30">
+                        <span>+</span> 종목 추가
+                    </button>
+                    <button onclick="resetLocalData()" class="px-2.5 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 transition">
+                        초기화
+                    </button>
+                </div>
+            </div>
+
+            <!-- 종목 선택 탭 버튼 (동적 렌더링 컨테이너) -->
+            <div id="stock-tabs-container" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 bg-slate-900 rounded-2xl border border-slate-800 w-full">
             </div>
         </header>
 
@@ -97,6 +87,9 @@
                             <span id="stock-code" class="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">010120</span>
                             <span id="holding-badge" class="text-[11px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">💼 현재 보유 중</span>
                             <span id="horizon-badge" class="text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">단기 트레이딩 (1~2주)</span>
+                            <button id="btn-delete-stock" onclick="deleteCurrentStock()" title="현재 종목 시나리오 삭제" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/10 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 transition">
+                                🗑️ 삭제
+                            </button>
                         </div>
                         <p id="stock-tag" class="text-xs sm:text-sm text-blue-400 font-medium mt-1.5 leading-snug">안정형 주도주 · 기관/외국인 양매수 추세</p>
                     </div>
@@ -320,30 +313,6 @@
                     </div>
                 </div>
 
-                <!-- 시뮬레이션 결과 박스 -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="bg-slate-800/70 p-3.5 rounded-xl border border-slate-700/50">
-                        <div id="sim-shares-label" class="text-xs text-slate-400">보유 수량</div>
-                        <div id="sim-shares" class="text-lg font-black text-white mt-1">30주</div>
-                        <div id="sim-actual-cost" class="text-[11px] text-slate-400 mt-0.5">매수원금 4,140,000원</div>
-                    </div>
-                    <div class="bg-emerald-950/40 p-3.5 rounded-xl border border-emerald-500/30">
-                        <div class="text-xs text-emerald-300">1차 목표 도달 시</div>
-                        <div id="sim-t1-profit" class="text-lg font-black text-emerald-400 mt-1">+810,000원</div>
-                        <div id="sim-t1-pct" class="text-[11px] text-emerald-300/80 mt-0.5">+19.57%</div>
-                    </div>
-                    <div class="bg-blue-950/40 p-3.5 rounded-xl border border-blue-500/30">
-                        <div class="text-xs text-blue-300">2차 목표 도달 시</div>
-                        <div id="sim-t2-profit" class="text-lg font-black text-blue-400 mt-1">+1,110,000원</div>
-                        <div id="sim-t2-pct" class="text-[11px] text-blue-300/80 mt-0.5">+26.81%</div>
-                    </div>
-                    <div class="bg-rose-950/40 p-3.5 rounded-xl border border-rose-500/30">
-                        <div id="sim-stop-label" class="text-xs text-rose-300">방어선 이탈 시</div>
-                        <div id="sim-stop-loss" class="text-lg font-black text-rose-400 mt-1">+90,000원</div>
-                        <div id="sim-stop-pct" class="text-[11px] text-rose-300/80 mt-0.5">+2.17%</div>
-                    </div>
-                </div>
-
                 <!-- 분할 매매 실행 플랜 -->
                 <div class="bg-slate-900/60 rounded-xl p-4 border border-slate-800">
                     <h4 id="plan-header-title" class="text-xs font-bold text-slate-300 mb-2.5">📋 보유자 전용 분할 익절 및 수익 보호 플랜</h4>
@@ -408,17 +377,114 @@
 
         <!-- 푸터 안내 -->
         <footer class="text-center text-[11px] text-slate-500 pt-2 pb-6">
-            본 대시보드는 2026년 12월 2일 마감 데이터 기반의 기술적·수급적 시나리오 참고 자료이며, 모든 입력값은 현재 브라우저(LocalStorage)에 안전하게 자동 저장됩니다.
+            본 대시보드는 2026년 12월 2일 마감 데이터 기반의 기술적·수급적 시나리오 참고 자료이며, 모든 입력값 및 추가/삭제된 종목은 현재 브라우저(LocalStorage)에 자동 저장됩니다.
         </footer>
 
     </div>
 
+    <!-- 토스트 알림 박스 -->
+    <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-800 border border-blue-500/50 text-white text-xs font-bold shadow-2xl flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+        <span id="toast-message">알림 메시지</span>
+    </div>
+
+    <!-- 새 종목 시나리오 추가 모달 -->
+    <div id="add-stock-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <span>➕</span> 새 매매 시나리오 추가
+                </h3>
+                <button onclick="closeAddModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1 rounded-lg bg-slate-800">✕</button>
+            </div>
+
+            <form id="add-stock-form" onsubmit="handleAddStock(event)" class="space-y-3.5 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">종목명 *</label>
+                        <input type="text" id="new-name" required placeholder="예: 산일전기" class="w-full bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none rounded-xl px-3 py-2 text-white font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">종목코드 (선택)</label>
+                        <input type="text" id="new-code" placeholder="예: 062040" class="w-full bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none rounded-xl px-3 py-2 text-white font-mono">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">보유 상태</label>
+                        <select id="new-is-holding" onchange="toggleModalHoldingFields()" class="w-full bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none rounded-xl px-3 py-2 text-white font-bold">
+                            <option value="false">신규 진입 예정</option>
+                            <option value="true">현재 보유 중</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">투자 시계</label>
+                        <select id="new-horizon" class="w-full bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none rounded-xl px-3 py-2 text-white font-bold">
+                            <option value="short">단기 트레이딩 (1~2주)</option>
+                            <option value="mid">중기 보유 (3~6개월)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 보유 중 선택 시 나타나는 기본 평단/수량 필드 -->
+                <div id="modal-holding-fields" class="hidden grid-cols-2 gap-3 bg-amber-500/10 p-3 rounded-xl border border-amber-500/30">
+                    <div>
+                        <label class="block font-bold text-amber-300 mb-1">내 평균 매수가 (원)</label>
+                        <input type="number" id="new-avg-price" placeholder="예: 65000" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-amber-300 mb-1">보유 수량 (주)</label>
+                        <input type="number" id="new-shares" placeholder="예: 50" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">핵심 테마 / 투자 포인트</label>
+                    <input type="text" id="new-tag" placeholder="예: 변압기 수출 호조 · 기관 수급 유입" class="w-full bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none rounded-xl px-3 py-2 text-white">
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">기준 현재가(종가) *</label>
+                        <input type="number" id="new-close" required placeholder="70000" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-amber-300 mb-1">진입/지지 하단 *</label>
+                        <input type="number" id="new-entry-low" required placeholder="66000" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-amber-300 mb-1">진입/지지 상단 *</label>
+                        <input type="number" id="new-entry-high" required placeholder="68500" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-emerald-400 mb-1">1차 목표가 *</label>
+                        <input type="number" id="new-t1" required placeholder="77000" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-blue-400 mb-1">2차 목표가 *</label>
+                        <input type="number" id="new-t2" required placeholder="84000" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-rose-400 mb-1">방어/손절선 *</label>
+                        <input type="number" id="new-stop" required placeholder="63500" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">취소</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/40">시나리오 저장 및 추가</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         // 로컬 스토리지 키 상수
-        const STORAGE_KEY = 'trading_scenario_v1_state';
+        const STORAGE_KEY = 'trading_scenario_v2_state';
 
-        // 종목별 핵심 시나리오 데이터 객체 (보유 단기 2종목 + 신규 중기 3종목)
-        const STOCK_DATA = {
+        // 기본 종목 시나리오 데이터 템플릿
+        const INITIAL_STOCK_DATA = {
             LS: {
                 name: 'LS ELECTRIC',
                 code: '010120',
@@ -610,22 +676,25 @@
             }
         };
 
-        // 기본 상태값 정의
-        const DEFAULT_STATE = {
-            currentStockKey: 'LS',
-            holdings: {
-                LS: { avgPrice: 138000, shares: 30 },
-                GAON: { avgPrice: 245000, shares: 20 }
-            },
-            newEntry: {
-                amount: 5000000,
-                mode: 'pullback'
-            },
-            checklists: {}
-        };
+        // 기본 상태값 생성 함수
+        function createDefaultState() {
+            return {
+                currentStockKey: 'LS',
+                stocks: JSON.parse(JSON.stringify(INITIAL_STOCK_DATA)),
+                holdings: {
+                    LS: { avgPrice: 138000, shares: 30 },
+                    GAON: { avgPrice: 245000, shares: 20 }
+                },
+                newEntry: {
+                    amount: 5000000,
+                    mode: 'pullback'
+                },
+                checklists: {}
+            };
+        }
 
         // 앱 상태 객체
-        let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let appState = createDefaultState();
 
         // 토스트 알림 표시 (alert 미사용)
         function showToast(msg) {
@@ -655,11 +724,16 @@
         // URL 쿼리 파라미터 또는 로컬 스토리지에서 상태 복원
         function loadInitialState() {
             try {
-                // 1. 먼저 로컬 스토리지 로드
+                const defaultState = createDefaultState();
+                // 1. 로컬 스토리지 로드
                 const saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
                     const parsed = JSON.parse(saved);
-                    appState = { ...DEFAULT_STATE, ...parsed };
+                    appState = {
+                        ...defaultState,
+                        ...parsed,
+                        stocks: parsed.stocks && Object.keys(parsed.stocks).length > 0 ? parsed.stocks : defaultState.stocks
+                    };
                 }
 
                 // 2. 공유 URL 파라미터(?s=...)가 있으면 우선 적용
@@ -667,14 +741,19 @@
                 const sharedData = params.get('s');
                 if (sharedData) {
                     const decoded = JSON.parse(decodeURIComponent(atob(sharedData)));
-                    if (decoded && decoded.holdings) {
-                        appState = { ...appState, ...decoded };
+                    if (decoded) {
+                        appState = {
+                            ...appState,
+                            ...decoded,
+                            stocks: decoded.stocks && Object.keys(decoded.stocks).length > 0 ? decoded.stocks : appState.stocks
+                        };
                         saveToLocal();
                         showToast('공유된 매매 시나리오 설정을 불러왔습니다.');
                     }
                 }
             } catch (e) {
                 console.warn('초기 상태 로드 중 오류 발생, 기본값 사용:', e);
+                appState = createDefaultState();
             }
         }
 
@@ -683,13 +762,13 @@
             try {
                 const payload = {
                     currentStockKey: appState.currentStockKey,
+                    stocks: appState.stocks,
                     holdings: appState.holdings,
                     newEntry: appState.newEntry
                 };
                 const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
                 const shareUrl = `${window.location.origin}${window.location.pathname}?s=${encoded}`;
 
-                // iFrame 및 일반 브라우저 호환 클립보드 복사
                 const tempInput = document.createElement('textarea');
                 tempInput.value = shareUrl;
                 document.body.appendChild(tempInput);
@@ -697,7 +776,7 @@
                 document.execCommand('copy');
                 document.body.removeChild(tempInput);
 
-                showToast('현재 보유 단가·수량이 포함된 공유 링크가 복사되었습니다!');
+                showToast('추가/수정된 종목 및 보유 단가가 포함된 공유 링크가 복사되었습니다!');
             } catch (e) {
                 showToast('링크 복사 중 오류가 발생했습니다.');
             }
@@ -706,13 +785,160 @@
         // 로컬 저장 데이터 초기화
         function resetLocalData() {
             localStorage.removeItem(STORAGE_KEY);
-            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-            // URL 파라미터 제거
+            appState = createDefaultState();
             if (window.history && window.history.replaceState) {
                 window.history.replaceState({}, document.title, window.location.pathname);
             }
+            renderStockTabs();
             selectStock('LS');
             showToast('저장된 데이터가 기본값으로 초기화되었습니다.');
+        }
+
+        // 상단 종목 탭 동적 렌더링
+        function renderStockTabs() {
+            const container = document.getElementById('stock-tabs-container');
+            const keys = Object.keys(appState.stocks);
+            const activeKey = appState.currentStockKey;
+
+            // 탭 개수에 따라 데스크톱 열 개수 유동 조정 (최대 5열)
+            const smCols = keys.length <= 3 ? `sm:grid-cols-${keys.length}` : 'sm:grid-cols-5';
+            container.className = `grid grid-cols-2 ${smCols} gap-1.5 p-1.5 bg-slate-900 rounded-2xl border border-slate-800 w-full`;
+
+            container.innerHTML = keys.map(k => {
+                const item = appState.stocks[k];
+                const isActive = (k === activeKey);
+                const badgeHtml = item.isHolding
+                    ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-400/30 text-amber-200 border border-amber-400/40">보유·${item.horizonType === 'short' ? '단기' : '중기'}</span>`
+                    : `<span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/30 text-indigo-200">${item.horizonType === 'short' ? '단기' : '중기'}</span>`;
+
+                return `
+                    <button id="btn-${k}" onclick="selectStock('${k}')" class="px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 ${isActive ? 'tab-active' : 'tab-inactive'} flex flex-col items-center justify-center gap-1">
+                        <span class="truncate max-w-full">${item.name}</span>
+                        ${badgeHtml}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 종목 추가 모달 열기/닫기
+        function openAddModal() {
+            document.getElementById('add-stock-form').reset();
+            toggleModalHoldingFields();
+            document.getElementById('add-stock-modal').classList.remove('hidden');
+        }
+
+        function closeAddModal() {
+            document.getElementById('add-stock-modal').classList.add('hidden');
+        }
+
+        function toggleModalHoldingFields() {
+            const isHolding = document.getElementById('new-is-holding').value === 'true';
+            const fields = document.getElementById('modal-holding-fields');
+            if (isHolding) {
+                fields.classList.remove('hidden');
+                fields.classList.add('grid');
+            } else {
+                fields.classList.add('hidden');
+                fields.classList.remove('grid');
+            }
+        }
+
+        // 새 매매 시나리오 저장 처리
+        function handleAddStock(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-name').value.trim();
+            const code = document.getElementById('new-code').value.trim() || 'CUSTOM';
+            const isHolding = document.getElementById('new-is-holding').value === 'true';
+            const horizonType = document.getElementById('new-horizon').value;
+            const tag = document.getElementById('new-tag').value.trim() || (horizonType === 'short' ? '단기 모멘텀 · 수급 대응 시나리오' : '중기 실적 · 분할 매수 시나리오');
+
+            const closePrice = parseFloat(document.getElementById('new-close').value) || 0;
+            const entryLow = parseFloat(document.getElementById('new-entry-low').value) || 0;
+            const entryHigh = parseFloat(document.getElementById('new-entry-high').value) || 0;
+            const t1 = parseFloat(document.getElementById('new-t1').value) || 0;
+            const t2 = parseFloat(document.getElementById('new-t2').value) || 0;
+            const stop = parseFloat(document.getElementById('new-stop').value) || 0;
+            const entryAvg = Math.round((entryLow + entryHigh) / 2);
+
+            const stopPct = closePrice > 0 ? (((stop - closePrice) / closePrice) * 100).toFixed(1) + '%' : '-5.0%';
+            const t1Pct = closePrice > 0 ? '+' + (((t1 - closePrice) / closePrice) * 100).toFixed(1) + '%' : '+10.0%';
+            const t2Pct = closePrice > 0 ? '+' + (((t2 - closePrice) / closePrice) * 100).toFixed(1) + '%' : '+20.0%';
+
+            const newKey = 'CUSTOM_' + Date.now();
+            const avgPrice = parseFloat(document.getElementById('new-avg-price').value) || closePrice;
+            const shares = parseInt(document.getElementById('new-shares').value) || 10;
+
+            appState.stocks[newKey] = {
+                name,
+                code,
+                isHolding,
+                defaultAvgPrice: avgPrice,
+                defaultShares: shares,
+                horizonType,
+                horizonLabel: horizonType === 'short' ? '단기 트레이딩 (1~2주)' : '중기 보유 (3~6개월)',
+                tag: (isHolding ? '보유 중 · ' : '') + tag,
+                closePrice,
+                closeChange: '기준가',
+                entryLow,
+                entryHigh,
+                entryAvg,
+                t1,
+                t2,
+                stop,
+                stopPctFromClose: stopPct,
+                t1PctFromClose: t1Pct,
+                t2PctFromClose: t2Pct,
+                stopDesc: `${formatNum(stop)}원 이탈 시 추세 훼손으로 판단하여 리스크 관리 및 비중 정리.`,
+                entryDesc: `${formatNum(entryLow)} ~ ${formatNum(entryHigh)}원 구간 지지 확인 시 ${isHolding ? '홀딩 기준선 유지' : '1·2차 분할 매수 진입'}.`,
+                t1Desc: `${formatNum(t1)}원 도달 시 1차 저항 구간으로 물량의 50% 분할 익절 권장.`,
+                t2Desc: `${formatNum(t2)}원 슈팅 도달 시 잔여 물량 전량 수익 실현 목표.`,
+                guideTitle: isHolding ? '⏰ 보유자용 장중 대응 전략' : '🧭 분할 진입 및 대응 전략',
+                guideSubtitle: '설정하신 가격 밴드와 수급 흐름을 기준으로 원칙에 따라 대응합니다.',
+                scenATitle: '시나리오 A: 강한 갭 상승 및 저항 돌파 시',
+                scenA: `시초가 추격 매수는 자제하고, 1차 목표가(${formatNum(t1)}원) 부근 도달 시 물량의 절반을 분할 익절하여 수익을 확보하세요.`,
+                scenBTitle: '시나리오 B: 권장 지지 구간 눌림목 형성 시',
+                scenB: `${formatNum(entryLow)} ~ ${formatNum(entryHigh)}원 구간에서 지지력을 확인하면 ${isHolding ? '기존 물량을 흔들리지 않고 홀딩합니다.' : '예정 비중을 2회에 나누어 분할 매수합니다.'}`,
+                scenCTitle: `시나리오 C: 방어선(${formatNum(stop)}원) 이탈 시`,
+                scenC: `종가 기준으로 ${formatNum(stop)}원을 회복하지 못할 경우 손실 확대를 막기 위해 기계적으로 정리합니다.`,
+                checklist: [
+                    `${formatNum(entryLow)}~${formatNum(entryHigh)}원 핵심 지지선 이탈 여부를 확인했는가?`,
+                    `1차 목표가(${formatNum(t1)}원) 도달 시 분할 익절 계획을 세웠는가?`,
+                    `방어선(${formatNum(stop)}원) 이탈 시 원칙대로 대응할 준비가 되었는가?`
+                ],
+                bars: { stop: '21%', entry: '23%', t1: '28%', t2: '28%' }
+            };
+
+            if (isHolding) {
+                appState.holdings[newKey] = { avgPrice, shares };
+            }
+
+            closeAddModal();
+            appState.currentStockKey = newKey;
+            renderStockTabs();
+            selectStock(newKey);
+            showToast(`'${name}' 매매 시나리오가 추가되었습니다.`);
+        }
+
+        // 현재 선택된 종목 삭제
+        function deleteCurrentStock() {
+            const keys = Object.keys(appState.stocks);
+            if (keys.length <= 1) {
+                showToast('최소 1개 이상의 종목 시나리오는 유지되어야 합니다.');
+                return;
+            }
+            const targetKey = appState.currentStockKey;
+            const targetName = appState.stocks[targetKey].name;
+
+            delete appState.stocks[targetKey];
+            delete appState.holdings[targetKey];
+            delete appState.checklists[targetKey];
+
+            const nextKey = Object.keys(appState.stocks)[0];
+            appState.currentStockKey = nextKey;
+            saveToLocal();
+            renderStockTabs();
+            selectStock(nextKey);
+            showToast(`'${targetName}' 시나리오가 삭제되었습니다.`);
         }
 
         // 체크리스트 토글 상태 저장
@@ -732,29 +958,31 @@
 
         // 종목 탭 전환 함수
         function selectStock(key) {
+            // 존재하지 않는 키일 경우 첫 번째 종목으로 폴백
+            if (!appState.stocks[key]) {
+                key = Object.keys(appState.stocks)[0];
+            }
+
             // 이전 종목이 보유 종목이었다면 입력값 저장
             const prevKey = appState.currentStockKey;
-            if (STOCK_DATA[prevKey] && STOCK_DATA[prevKey].isHolding) {
+            if (appState.stocks[prevKey] && appState.stocks[prevKey].isHolding) {
                 const prevAvg = parseFloat(document.getElementById('my-avg-price').value);
                 const prevShares = parseInt(document.getElementById('my-shares').value);
-                if (!isNaN(prevAvg)) appState.holdings[prevKey].avgPrice = prevAvg;
-                if (!isNaN(prevShares)) appState.holdings[prevKey].shares = prevShares;
+                if (!isNaN(prevAvg)) {
+                    if (!appState.holdings[prevKey]) appState.holdings[prevKey] = {};
+                    appState.holdings[prevKey].avgPrice = prevAvg;
+                }
+                if (!isNaN(prevShares)) {
+                    if (!appState.holdings[prevKey]) appState.holdings[prevKey] = {};
+                    appState.holdings[prevKey].shares = prevShares;
+                }
             }
 
             appState.currentStockKey = key;
-            const data = STOCK_DATA[key];
+            const data = appState.stocks[key];
 
-            // 5개 버튼 스타일 일괄 업데이트
-            const allKeys = ['LS', 'GAON', 'SK', 'DOOSAN', 'CELL'];
-            allKeys.forEach(k => {
-                const btn = document.getElementById(`btn-${k}`);
-                const colSpan = (k === 'CELL') ? 'col-span-2 sm:col-span-1' : '';
-                if (k === key) {
-                    btn.className = `${colSpan} px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-active flex flex-col items-center justify-center gap-1`;
-                } else {
-                    btn.className = `${colSpan} px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 tab-inactive flex flex-col items-center justify-center gap-1`;
-                }
-            });
+            // 상단 탭 스타일 일괄 업데이트
+            renderStockTabs();
 
             // 기본 정보 바인딩
             document.getElementById('stock-name').textContent = data.name;
@@ -828,6 +1056,9 @@
             if (data.isHolding) {
                 holdingPanel.classList.remove('hidden');
                 newPanel.classList.add('hidden');
+                if (!appState.holdings[key]) {
+                    appState.holdings[key] = { avgPrice: data.defaultAvgPrice || data.closePrice, shares: data.defaultShares || 10 };
+                }
                 document.getElementById('my-avg-price').value = appState.holdings[key].avgPrice;
                 document.getElementById('my-shares').value = appState.holdings[key].shares;
 
@@ -851,7 +1082,7 @@
 
                 // 라디오 버튼 라벨 업데이트
                 document.getElementById('radio-pullback-label').textContent = `눌림목 평균 (${formatNum(data.entryAvg)}원)`;
-                document.getElementById('radio-close-label').textContent = `전일 종가 (${formatNum(data.closePrice)}원)`;
+                document.getElementById('radio-close-label').textContent = `기준 현재가 (${formatNum(data.closePrice)}원)`;
             }
 
             // 시초가 및 중기 대응 가이드 텍스트 업데이트
@@ -887,13 +1118,15 @@
         // 투자금 및 보유종목 손익 시뮬레이션 계산 함수
         function calculateSimulation() {
             const key = appState.currentStockKey;
-            const data = STOCK_DATA[key];
+            const data = appState.stocks[key];
+            if (!data) return;
             let basePrice = 0;
             let shares = 0;
 
             if (data.isHolding) {
                 basePrice = parseFloat(document.getElementById('my-avg-price').value) || 0;
                 shares = parseInt(document.getElementById('my-shares').value) || 0;
+                if (!appState.holdings[key]) appState.holdings[key] = {};
                 appState.holdings[key].avgPrice = basePrice;
                 appState.holdings[key].shares = shares;
 
@@ -1001,6 +1234,7 @@
         // 초기 렌더링 실행
         window.onload = function() {
             loadInitialState();
+            renderStockTabs();
             selectStock(appState.currentStockKey || 'LS');
         };
     </script>
