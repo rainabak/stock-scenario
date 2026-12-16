@@ -91,8 +91,24 @@
                 </div>
             </div>
 
-            <!-- 종목 선택 탭 바 (동적 렌더링) -->
-            <div id="stock-tabs-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-1.5 p-1.5 bg-slate-900 rounded-2xl border border-slate-800 w-full">
+            <!-- 종목 선택 바 (이전 종목 + 콤보 박스 + 다음 종목) -->
+            <div class="flex items-center gap-2 p-2 bg-slate-900 rounded-2xl border border-slate-800 w-full">
+                <button type="button" id="btn-prev-stock" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition shrink-0 flex items-center gap-1">
+                    <span>◀</span><span class="hidden sm:inline">이전 종목</span>
+                </button>
+
+                <div class="relative flex-1">
+                    <select id="stock-selector" aria-label="종목 선택" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-950 border border-blue-500/50 text-white cursor-pointer">
+                    </select>
+                </div>
+
+                <span id="stock-counter" class="hidden md:inline-flex items-center px-2.5 py-1.5 rounded-lg bg-slate-800/80 text-[11px] font-mono text-slate-400 shrink-0">
+                    1 / 6
+                </span>
+
+                <button type="button" id="btn-next-stock" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition shrink-0 flex items-center gap-1">
+                    <span class="hidden sm:inline">다음 종목</span><span>▶</span>
+                </button>
             </div>
 
             <!-- 전 종목 공통 4분할 서브 탭 -->
@@ -129,9 +145,6 @@
                             <div class="flex flex-wrap items-center gap-2">
                                 <h2 id="stock-name" class="text-xl sm:text-2xl font-black text-white">LS ELECTRIC</h2>
                                 <span id="stock-code" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">010120</span>
-                                <span id="stock-holding-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                                    보유 중
-                                </span>
                                 <span id="stock-horizon-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">
                                     단기 트레이딩
                                 </span>
@@ -620,21 +633,12 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-bold text-slate-300 mb-1">보유 상태</label>
-                        <select id="new-holding" class="w-full px-3 py-2 rounded-xl">
-                            <option value="false">신규 진입 대기</option>
-                            <option value="true">보유 중</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-300 mb-1">투자 시계</label>
-                        <select id="new-horizon" class="w-full px-3 py-2 rounded-xl">
-                            <option value="단기 트레이딩">단기 트레이딩 (1~2주)</option>
-                            <option value="중기 보유">중기 보유 (3~6개월)</option>
-                        </select>
-                    </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">투자 시계</label>
+                    <select id="new-horizon" class="w-full px-3 py-2 rounded-xl">
+                        <option value="단기 트레이딩">단기 트레이딩 (1~2주)</option>
+                        <option value="중기 보유">중기 보유 (3~6개월)</option>
+                    </select>
                 </div>
 
                 <div>
@@ -1044,32 +1048,31 @@
                 opEl.textContent = (estOp >= 0 ? '+' : '') + estOp + '억 원';
                 opEl.className = 'text-lg sm:text-xl font-black mt-1 ' + (estOp >= 0 ? 'text-emerald-400' : 'text-rose-400');
             }
-
-            // 종목 탭 렌더링
+            // 종목 선택 UI(콤보 박스 + 카운터) 렌더링
             function renderStockTabs() {
-                const container = document.getElementById('stock-tabs-container');
-                if (!container) return;
-                container.innerHTML = '';
+                const selector = document.getElementById('stock-selector');
+                if (!selector) return;
 
-                Object.keys(appState.stocks).forEach(function(key) {
+                const keys = Object.keys(appState.stocks);
+                selector.innerHTML = '';
+
+                keys.forEach(function(key, idx) {
                     const st = appState.stocks[key];
-                    const isActive = key === appState.currentStockKey;
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = isActive
-                        ? 'py-2 px-2.5 rounded-xl text-xs font-extrabold bg-slate-800 text-white border border-blue-500/60 shadow flex items-center justify-center gap-1.5 truncate'
-                        : 'py-2 px-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/60 transition flex items-center justify-center gap-1.5 truncate';
-
-                    const dot = st.isHolding
-                        ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>'
-                        : '<span class="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0"></span>';
-
-                    btn.innerHTML = dot + '<span class="truncate">' + st.name + '</span>';
-                    btn.addEventListener('click', function() {
-                        selectStock(key);
-                    });
-                    container.appendChild(btn);
+                    const opt = document.createElement('option');
+                    opt.value = key;
+                    const codeTag = st.code ? ' (' + st.code + ')' : '';
+                    opt.textContent = (idx + 1) + '. ' + st.name + codeTag + ' · ' + st.horizonLabel;
+                    if (key === appState.currentStockKey) {
+                        opt.selected = true;
+                    }
+                    selector.appendChild(opt);
                 });
+
+                const currentIdx = keys.indexOf(appState.currentStockKey);
+                const counterEl = document.getElementById('stock-counter');
+                if (counterEl && currentIdx !== -1) {
+                    counterEl.textContent = (currentIdx + 1) + ' / ' + keys.length;
+                }
             }
 
             // 손익 시뮬레이션 계산
@@ -1214,15 +1217,6 @@
                 document.getElementById('close-date-label').textContent = data.closeDateLabel || '기준 마감 종가';
                 document.getElementById('close-price').textContent = formatNum(data.closePrice) + '원';
                 document.getElementById('close-change').textContent = data.closeChange || '-';
-
-                const holdBadge = document.getElementById('stock-holding-badge');
-                if (data.isHolding) {
-                    holdBadge.textContent = '보유 중';
-                    holdBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
-                } else {
-                    holdBadge.textContent = '신규 검토';
-                    holdBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700';
-                }
                 document.getElementById('stock-horizon-badge').textContent = data.horizonLabel;
 
                 // 게이지 하단 가격표
@@ -1364,6 +1358,30 @@
                     r.addEventListener('change', calculateSimulation);
                 });
 
+                // 종목 콤보 박스 및 이전/다음 종목 버튼 이벤트
+                const stockSelector = document.getElementById('stock-selector');
+                if (stockSelector) {
+                    stockSelector.addEventListener('change', function() {
+                        selectStock(this.value);
+                    });
+                }
+
+                document.getElementById('btn-prev-stock').addEventListener('click', function() {
+                    const keys = Object.keys(appState.stocks);
+                    if (keys.length <= 1) return;
+                    const curIdx = keys.indexOf(appState.currentStockKey);
+                    const prevIdx = (curIdx - 1 + keys.length) % keys.length;
+                    selectStock(keys[prevIdx]);
+                });
+
+                document.getElementById('btn-next-stock').addEventListener('click', function() {
+                    const keys = Object.keys(appState.stocks);
+                    if (keys.length <= 1) return;
+                    const curIdx = keys.indexOf(appState.currentStockKey);
+                    const nextIdx = (curIdx + 1) % keys.length;
+                    selectStock(keys[nextIdx]);
+                });
+
                 // 종목 추가 모달
                 const modal = document.getElementById('add-stock-modal');
                 document.getElementById('btn-open-modal').addEventListener('click', function() {
@@ -1380,7 +1398,7 @@
                     e.preventDefault();
                     const name = document.getElementById('new-name').value.trim();
                     const code = document.getElementById('new-code').value.trim() || 'CUSTOM';
-                    const isHolding = document.getElementById('new-holding').value === 'true';
+                    const isHolding = false;
                     const horizon = document.getElementById('new-horizon').value;
                     const tag = document.getElementById('new-tag').value.trim() || '사용자 등록 매매 시나리오';
                     const closePrice = parseFloat(document.getElementById('new-close').value) || 10000;
