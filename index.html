@@ -898,28 +898,28 @@
                     code: '356860',
                     isHolding: false,
                     horizonLabel: '단기 · 스윙 (반도체 PCB)',
-                    tag: '서버용 DDR5 · CXL 메모리 모듈 PCB 핵심주 · 12.16 종가 44,350원(+9.51%) / 컨센서스 57,688원',
-                    closeDateLabel: '12/16 마감 종가',
-                    closePrice: 44350,
-                    closeChange: '+9.51%',
-                    stop: 38800,
-                    entryMin: 41800,
-                    entryMax: 43200,
-                    t1: 46850,
-                    t2: 49400,
-                    stopDesc: '12.16 장중 저점(38,800원) 이탈 시 단기 반등 추세 무효화 손절.',
-                    entryDesc: '12.11 종가(41,800원) ~ 12.16 장중 돌파 매물대(43,200원) 눌림목 구간.',
-                    t1Desc: '12.03 종가(46,850원) 및 직전 박스권 상단 1차 목표.',
-                    t2Desc: '12.03 장중 고점(49,400원) 및 5만 원 라운드 피겨 돌파 2차 목표.',
+                    tag: '서버용 DDR5 · CXL 메모리 모듈 PCB · 12.16 애프터 45,000원(+11.11%) / 컨센서스 62,091원',
+                    closeDateLabel: '12/16 애프터 마감',
+                    closePrice: 45000,
+                    closeChange: '+11.11%',
+                    stop: 40500,
+                    entryMin: 42000,
+                    entryMax: 43500,
+                    t1: 47500,
+                    t2: 51000,
+                    stopDesc: '12.15 종가(40,500원) 및 60일 이평선(41,189원) 이탈 시 리스크 관리.',
+                    entryDesc: '120일선(42,013원) ~ 20일선(43,302원) 및 매물대 지지 눌림목 구간.',
+                    t1Desc: '직전 박스권 상단(47,500원) 돌파 1차 분할 익절 구간.',
+                    t2Desc: '5만 원 라운드 피겨 돌파 및 컨센서스(62,091원) 방향 2차 목표.',
                     rrStyle: '반도체 소부장 강세 돌파 스윙',
                     rrWeight: '계좌 내 15%',
-                    scenA: '시초가 강세로 12.16 고점(44,500원) 및 45,300원(12.10 종가)을 돌파할 경우 추격 매수를 자제하고 46,850원 부근에서 1차 분할 익절합니다.',
-                    scenB: '단기 급등(+9.51%)에 따른 오전 차익 매물로 41,800~43,200원 구간까지 눌린 뒤 거래량이 줄며 지지받으면 분할 진입합니다.',
-                    scenC: '12.16 장중 저점인 38,800원을 종가 기준으로 하회할 경우 리스크 관리를 위해 즉시 청산합니다.',
+                    scenA: '시초가 강세로 통합 고점(45,200원) 돌파 시 추격 매수를 자제하고 47,500원 부근에서 1차 분할 익절합니다.',
+                    scenB: '단기 급등(+11.11%)에 따른 오전 차익 매물로 20일선(43,302원)~120일선(42,013원) 구간까지 눌린 뒤 지지받으면 분할 진입합니다.',
+                    scenC: '12.15 기준가인 40,500원을 종가 기준으로 하회할 경우 추세 무효화로 즉시 청산합니다.',
                     checklist: [
-                        '12.10 종가(45,300원) 및 12.03 종가(46,850원) 매물대 돌파 여부 확인',
-                        '조정 시 41,800~43,200원 지지선 안착 체크',
-                        'AI 서버용 DDR5·CXL 고다층 PCB 수주 및 메모리 업황 수급 점검'
+                        '12.16 통합 고점(45,200원) 돌파 시 거래대금(12.16 880억 원) 유지 확인',
+                        '조정 시 20일선(43,302원)·120일선(42,013원) 지지력 체크',
+                        '기준가 40,500원 이탈 시 기계적 손절 원칙 준수'
                     ]
                 }
             };
@@ -980,6 +980,7 @@
                         if (parsed && parsed.stocks) {
                             appState.stocks = Object.assign({}, DEFAULT_STOCKS, parsed.stocks);
                             appState.stocks.LS = Object.assign({}, DEFAULT_STOCKS.LS);
+                            appState.stocks.TLB = Object.assign({}, DEFAULT_STOCKS.TLB);
                             appState.userInputs = Object.assign({}, appState.userInputs, parsed.userInputs || {});
                             if (parsed.currentStockKey && appState.stocks[parsed.currentStockKey]) {
                                 appState.currentStockKey = parsed.currentStockKey;
