@@ -80,8 +80,8 @@
         <!-- 종목 요약 & 현재가 카드 -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="glass-card rounded-2xl p-4 sm:p-5 md:col-span-2 flex flex-col justify-between">
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div>
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
+                    <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                             <h2 id="stock-name" class="text-xl sm:text-2xl font-black text-white">LS ELECTRIC</h2>
                             <span id="stock-code" class="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">010120</span>
@@ -93,11 +93,11 @@
                         </div>
                         <p id="stock-tag" class="text-xs sm:text-sm text-blue-400 font-medium mt-1.5 leading-snug">안정형 주도주 · 기관/외국인 양매수 추세</p>
                     </div>
-                    <div class="flex sm:flex-col items-baseline sm:items-end justify-between sm:justify-start bg-slate-900/50 sm:bg-transparent px-3 py-2 sm:p-0 rounded-xl border border-slate-800 sm:border-none">
-                        <div class="text-xs text-slate-400 sm:mb-0.5">12/2 마감 종가</div>
-                        <div class="flex items-baseline justify-end gap-2">
-                            <span id="close-price" class="text-xl sm:text-3xl font-black text-white">151,700원</span>
-                            <span id="close-change" class="text-xs sm:text-sm font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-lg">+7.36%</span>
+                    <div class="shrink-0 flex sm:flex-col items-center sm:items-end justify-between sm:justify-start bg-slate-900/50 sm:bg-transparent px-3 py-2 sm:p-0 rounded-xl border border-slate-800 sm:border-none">
+                        <div id="close-date-label" class="text-xs text-slate-400 sm:mb-1 whitespace-nowrap">12/2 마감 종가</div>
+                        <div class="flex items-center justify-end gap-2">
+                            <span id="close-price" class="text-xl sm:text-2xl lg:text-3xl font-black text-white whitespace-nowrap">151,700원</span>
+                            <span id="close-change" class="text-xs font-bold text-rose-400 bg-rose-500/10 px-2 py-1 rounded-lg whitespace-nowrap">+7.36%</span>
                         </div>
                     </div>
                 </div>
@@ -494,82 +494,21 @@
                 horizonType: 'short',
                 horizonLabel: '단기 트레이딩 (1~2주)',
                 tag: '보유 중 · 안정형 주도주 (기관/외국인 양매수 추세)',
+                closeDateLabel: '12/2 마감 종가',
                 closePrice: 151700,
                 closeChange: '+7.36%',
                 entryLow: 145000,
-                entryHigh: 149000,
-                entryAvg: 147000,
-                t1: 165000,
-                t2: 175000,
-                stop: 141000,
-                stopPctFromClose: '-7.0%',
-                t1PctFromClose: '+8.8%',
-                t2PctFromClose: '+15.4%',
-                stopDesc: '12/1 종가(141,300원) 이탈 시 단기 추세 훼손으로 판단, 잔여 물량 이익 실현 및 정리.',
-                entryDesc: '기존 물량 홀딩 지지선. 추가 매수(불타기)는 이 구간 눌림 지지 확인 시에만 제한적 허용.',
-                t1Desc: '전일 고점(156,000원) 돌파 후 심리적 저항대. 보유 물량의 50% 1차 분할 익절 권장.',
-                t2Desc: '외국인·기관 양매수 지속 시 직전 매물대 상단 목표치. 잔여 50% 전량 수익 실현.',
-                guideTitle: '⏰ 보유자용 12/3 장 초반 대응법',
-                guideSubtitle: '이미 보유 중이므로 추격 매수 없이 "분할 익절"과 "수익 보호"에 집중합니다.',
-                scenATitle: '시나리오 A: +3% 이상 강한 갭 상승 출발 (익절 기회)',
-                scenA: '장 초반 156,000원(전일 고점)을 강하게 돌파해 160,000원 이상 슈팅이 나오면, 흥분해서 불타기하지 말고 1차 목표가(165,000원) 부근에서 보유 물량의 절반을 분할 익절하세요.',
-                scenBTitle: '시나리오 B: 보합 ~ -3% 눌림 출발 (홀딩 구간)',
-                scenB: '4일 연속 상승에 따른 자연스러운 차익실현 소화 과정입니다. 145,000~149,000원 구간을 지켜주면 기존 물량을 흔들리지 않고 그대로 홀딩합니다.',
-                scenCTitle: '시나리오 C: 장중 141,000원 하회 시 (이익 보호)',
-                scenC: '단기 상승 추세가 꺾이는 신호입니다. 수익이 줄어드는 것을 방치하지 말고 오후 2시 30분 이후 141,000원 회복 실패 시 기계적으로 전량 정리합니다.',
-                checklist: [
-                    '장 초반 급등 시 추격 매수(불타기) 충동을 자제했는가?',
-                    '165,000원 도달 시 절반 분할 익절 주문을 미리 걸어두었는가?',
-                    '141,000원 이탈 시 수익 보존을 위해 정리할 기준을 세웠는가?'
-                ],
-                bars: { stop: '22%', entry: '23%', t1: '28%', t2: '27%' }
-            },
-            GAON: {
-                name: '가온전선',
-                code: '000500',
-                isHolding: true,
-                defaultAvgPrice: 245000,
-                defaultShares: 20,
-                horizonType: 'short',
+// ... existing code ... -->
                 horizonLabel: '단기 트레이딩 (1~2주)',
                 tag: '보유 중 · 탄력형 테마주 (높은 일중 변동성 주의)',
+                closeDateLabel: '12/2 마감 종가',
                 closePrice: 268500,
                 closeChange: '+8.48%',
                 entryLow: 255000,
-                entryHigh: 263000,
-                entryAvg: 259000,
-                t1: 295000,
-                t2: 315000,
-                stop: 247000,
-                stopPctFromClose: '-8.0%',
-                t1PctFromClose: '+9.9%',
-                t2PctFromClose: '+17.3%',
-                stopDesc: '12/1 종가(247,500원) 이탈 시 장대양봉 매수세 무효화, 급락 방어용 엄격 정리선.',
-                entryDesc: '12/2 세력 평균단가 지지 구간. 이 가격 위에서는 홀딩 관점 유지, 추가 매수는 자제.',
-                t1Desc: '전일 고점(285,000원) 돌파 후 라운드 피겨(30만 원) 저항 앞 보유 물량 50% 1차 익절.',
-                t2Desc: '30만 원 선 안착 및 전선 섹터 2차 슈팅 시 잔여 물량 전량 수익 실현.',
-                guideTitle: '⏰ 보유자용 12/3 장 초반 대응법',
-                guideSubtitle: '일중 변동폭이 3만 원 이상으로 매우 크므로 빠른 분할 익절과 방어선 준수가 핵심입니다.',
-                scenATitle: '시나리오 A: +4% 이상 강한 갭 상승 출발 (1차 익절)',
-                scenA: '전일 윗꼬리 고점(285,000원) 부근까지 빠르게 치고 올라가면 매물 출회 가능성이 높습니다. 285,000~295,000원 구간에서 보유 수량의 50%를 우선 익절해 수익을 확정하세요.',
-                scenBTitle: '시나리오 B: 보합 ~ -4% 눌림 출발 (지지 확인 홀딩)',
-                scenB: '255,000~263,000원 구간은 전일 매수 세력의 핵심 방어선입니다. 장중 흔들리더라도 이 구간을 이탈하지 않으면 목표가까지 홀딩을 유지합니다.',
-                scenCTitle: '시나리오 C: 247,000원 이탈 시 (즉시 정리)',
-                scenC: '중소형 전선주 특성상 핵심 지지선 이탈 시 하락 속도가 매우 빠릅니다. 247,000원 하회 시 미련 없이 전량 정리해 계좌를 보호하세요.',
-                checklist: [
-                    '285,000~295,000원 구간 도달 시 절반 분할 익절할 준비가 되었는가?',
-                    '전선 섹터 대장주(대원전선)의 시초가 흐름을 함께 체크하고 있는가?',
-                    '247,000원 이탈 시 즉시 청산할 마지노선을 설정했는가?'
-                ],
-                bars: { stop: '20%', entry: '24%', t1: '28%', t2: '28%' }
-            },
-            SK: {
-                name: 'SK스퀘어',
-                code: '402340',
-                isHolding: false,
-                horizonType: 'mid',
+// ... existing code ... -->
                 horizonLabel: '중기 보유 (3~6개월)',
                 tag: '반도체·밸류업 · SK하이닉스 지분가치 및 자사주 소각 모멘텀',
+                closeDateLabel: '12/2 마감 종가',
                 closePrice: 848000,
                 closeChange: '+5.34%',
                 entryLow: 805000,
@@ -607,6 +546,7 @@
                 horizonType: 'mid',
                 horizonLabel: '중기 보유 (3~6개월)',
                 tag: 'AI 하드웨어·원전 · 전자BG 실적 퀀텀점프 및 자회사 가치 부각',
+                closeDateLabel: '12/2 마감 종가',
                 closePrice: 246500,
                 closeChange: '+2.92%',
                 entryLow: 234000,
@@ -644,6 +584,7 @@
                 horizonType: 'mid',
                 horizonLabel: '중기 보유 (3~6개월)',
                 tag: '바이오·방어주 · 바이오시밀러 실적 성장 및 섹터 분산 대안',
+                closeDateLabel: '12/2 마감 종가',
                 closePrice: 184500,
                 closeChange: '+1.65%',
                 entryLow: 178000,
@@ -681,8 +622,9 @@
                 horizonType: 'short',
                 horizonLabel: '단기 모멘텀 · 4680 소재',
                 tag: '2차전지 원통형 캔(니켈도금강판) · 애프터마켓 +16.22% 수급 돌파',
+                closeDateLabel: '12/16 애프터 마감',
                 closePrice: 11750,
-                closeChange: '+16.22% (애프터)',
+                closeChange: '+16.22%',
                 entryLow: 10280,
                 entryHigh: 11200,
                 entryAvg: 10740,
@@ -1042,6 +984,7 @@
             }
 
             document.getElementById('stock-tag').textContent = data.tag;
+            document.getElementById('close-date-label').textContent = data.closeDateLabel || '기준 마감 종가';
             document.getElementById('close-price').textContent = formatNum(data.closePrice) + '원';
             document.getElementById('close-change').textContent = data.closeChange;
 
