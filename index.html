@@ -39,41 +39,41 @@
         }
     </style>
 </head>
-<body class="min-h-screen p-3 sm:p-6 md:p-8 antialiased">
-    <div class="max-w-5xl mx-auto space-y-6">
+<body class="min-h-screen p-3 sm:p-6 md:p-8 antialiased overflow-x-hidden">
+    <div class="max-w-5xl mx-auto space-y-5 sm:space-y-6">
         
         <!-- 헤더 섹션 -->
-        <header class="flex flex-col gap-4 border-b border-slate-800 pb-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <header class="flex flex-col gap-3.5 sm:gap-4 border-b border-slate-800 pb-4 sm:pb-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <span class="px-2.5 py-0.5 text-xs font-bold bg-blue-500/20 text-blue-400 rounded-full border border-blue-500/30">2026.12.03 기준 전략</span>
-                        <span class="px-2.5 py-0.5 text-xs font-semibold bg-emerald-500/20 text-emerald-400 rounded-full border border-emerald-500/30">핵심 압축 5선 (단기 2 · 중기 3)</span>
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
+                        <span class="px-2 py-0.5 text-[11px] sm:text-xs font-bold bg-blue-500/20 text-blue-400 rounded-full border border-blue-500/30">2026.12 기준 전략</span>
+                        <span class="px-2 py-0.5 text-[11px] sm:text-xs font-semibold bg-emerald-500/20 text-emerald-400 rounded-full border border-emerald-500/30">단기·중기 통합 보드</span>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">핵심 5종목 매매 시나리오 보드</h1>
-                    <p class="text-slate-400 text-sm mt-1">단기 주도주(2종목) 및 중기 실적·순환매(3종목) 통합 대응 시뮬레이터</p>
+                    <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white">핵심 종목 매매 시나리오 보드</h1>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">단기 주도주 및 중기 실적·순환매 통합 대응 시뮬레이터</p>
                 </div>
-                <!-- 로컬 저장 상태 및 공유 버튼 영역 -->
-                <div class="flex flex-wrap items-center gap-2">
-                    <span id="save-status" class="px-2.5 py-1.5 text-xs font-medium bg-slate-800/90 text-emerald-400 rounded-xl border border-slate-700 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        로컬 자동저장 켜짐
+                <!-- 로컬 저장 상태 및 공유 버튼 영역 (모바일 2x2 그리드, 데스크톱 가로 정렬) -->
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 w-full md:w-auto">
+                    <span id="save-status" class="px-2.5 py-2 sm:py-1.5 text-[11px] sm:text-xs font-medium bg-slate-800/90 text-emerald-400 rounded-xl border border-slate-700 flex items-center justify-center sm:justify-start gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                        <span class="truncate">로컬 자동저장</span>
                     </span>
-                    <button onclick="copyShareUrl()" class="px-3 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition flex items-center gap-1.5 shadow-lg shadow-blue-900/30">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
-                        현재 설정 링크 공유
+                    <button onclick="copyShareUrl()" class="px-2.5 py-2 sm:py-1.5 text-[11px] sm:text-xs font-bold bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white rounded-xl transition flex items-center justify-center gap-1 shadow-lg shadow-blue-900/30">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                        <span class="truncate">설정 링크 공유</span>
                     </button>
-                    <button onclick="openAddModal()" class="px-3 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition flex items-center gap-1 shadow-lg shadow-emerald-900/30">
+                    <button onclick="openAddModal()" class="px-2.5 py-2 sm:py-1.5 text-[11px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white rounded-xl transition flex items-center justify-center gap-1 shadow-lg shadow-emerald-900/30">
                         <span>+</span> 종목 추가
                     </button>
-                    <button onclick="resetLocalData()" class="px-2.5 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 transition">
-                        초기화
+                    <button onclick="resetLocalData()" class="px-2.5 py-2 sm:py-1.5 text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-300 rounded-xl border border-slate-700 transition flex items-center justify-center">
+                        데이터 초기화
                     </button>
                 </div>
             </div>
 
             <!-- 종목 선택 탭 버튼 (동적 렌더링 컨테이너) -->
-            <div id="stock-tabs-container" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 bg-slate-900 rounded-2xl border border-slate-800 w-full">
+            <div id="stock-tabs-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-1.5 p-1.5 bg-slate-900 rounded-2xl border border-slate-800 w-full">
             </div>
         </header>
 
@@ -276,14 +276,14 @@
                     <!-- 진입 기준 선택 토글 -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
                         <span class="text-xs text-slate-400">매수 단가 기준:</span>
-                        <div class="flex flex-col xs:flex-row sm:flex-row gap-2">
-                            <label class="inline-flex items-center cursor-pointer">
-                                <input type="radio" name="entry-mode" value="pullback" checked onchange="calculateSimulation()" class="accent-blue-500">
-                                <span id="radio-pullback-label" class="ml-1.5 text-xs font-semibold text-amber-300">눌림목 평균 (147,000원)</span>
+                        <div class="grid grid-cols-1 sm:flex sm:flex-row gap-2">
+                            <label class="inline-flex items-center cursor-pointer bg-slate-800/60 sm:bg-transparent px-2.5 py-1.5 sm:p-0 rounded-lg">
+                                <input type="radio" name="entry-mode" value="pullback" checked onchange="calculateSimulation()" class="accent-blue-500 w-4 h-4">
+                                <span id="radio-pullback-label" class="ml-2 text-xs font-semibold text-amber-300">눌림목 평균 (147,000원)</span>
                             </label>
-                            <label class="inline-flex items-center cursor-pointer">
-                                <input type="radio" name="entry-mode" value="close" onchange="calculateSimulation()" class="accent-blue-500">
-                                <span id="radio-close-label" class="ml-1.5 text-xs font-semibold text-slate-300">전일 종가 (151,700원)</span>
+                            <label class="inline-flex items-center cursor-pointer bg-slate-800/60 sm:bg-transparent px-2.5 py-1.5 sm:p-0 rounded-lg">
+                                <input type="radio" name="entry-mode" value="close" onchange="calculateSimulation()" class="accent-blue-500 w-4 h-4">
+                                <span id="radio-close-label" class="ml-2 text-xs font-semibold text-slate-300">전일 종가 (151,700원)</span>
                             </label>
                         </div>
                     </div>
@@ -383,19 +383,19 @@
     </div>
 
     <!-- 토스트 알림 박스 -->
-    <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-800 border border-blue-500/50 text-white text-xs font-bold shadow-2xl flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+    <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md px-4 py-3 rounded-xl bg-slate-800 border border-blue-500/50 text-white text-xs font-bold shadow-2xl flex items-center justify-center gap-2 text-center">
+        <span class="w-2 h-2 rounded-full bg-blue-400 shrink-0"></span>
         <span id="toast-message">알림 메시지</span>
     </div>
 
     <!-- 새 종목 시나리오 추가 모달 -->
-    <div id="add-stock-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
+    <div id="add-stock-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-4 sm:p-6 space-y-4 shadow-2xl my-4 sm:my-auto">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
                     <span>➕</span> 새 매매 시나리오 추가
                 </h3>
-                <button onclick="closeAddModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1 rounded-lg bg-slate-800">✕</button>
+                <button onclick="closeAddModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg bg-slate-800">✕</button>
             </div>
 
             <form id="add-stock-form" onsubmit="handleAddStock(event)" class="space-y-3.5 text-xs">
@@ -471,9 +471,9 @@
                     </div>
                 </div>
 
-                <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
-                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">취소</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/40">시나리오 저장 및 추가</button>
+                <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-3 border-t border-slate-800">
+                    <button type="button" onclick="closeAddModal()" class="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">취소</button>
+                    <button type="submit" class="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/40">시나리오 저장 및 추가</button>
                 </div>
             </form>
         </div>
@@ -673,6 +673,43 @@
                     '단기 급등락보다 3~6개월 중기 호흡으로 분할 매수할 계획인가?'
                 ],
                 bars: { stop: '21%', entry: '22%', t1: '29%', t2: '28%' }
+            },
+            TCC: {
+                name: 'TCC스틸',
+                code: '002710',
+                isHolding: false,
+                horizonType: 'short',
+                horizonLabel: '단기 모멘텀 · 4680 소재',
+                tag: '2차전지 원통형 캔(니켈도금강판) · 애프터마켓 +16.22% 수급 돌파',
+                closePrice: 11750,
+                closeChange: '+16.22% (애프터)',
+                entryLow: 10280,
+                entryHigh: 11200,
+                entryAvg: 10740,
+                t1: 12855,
+                t2: 14500,
+                stop: 10000,
+                stopPctFromClose: '-14.9%',
+                t1PctFromClose: '+9.4%',
+                t2PctFromClose: '+23.4%',
+                stopDesc: '정규장 종가(10,280원) 및 심리적 지지선(10,000원) 이탈 시 단기 급등 반납 판단, 리스크 관리.',
+                entryDesc: '급등 직후 차익 매물 출회 시 정규장 종가(10,280원)~11,200원 눌림목 지지 확인 후 분할 진입.',
+                t1Desc: 'Base 밸류에이션(PBR 1.5배×BPS 8,570원) 적정주가 12,855원 부근 도달 시 50% 1차 익절.',
+                t2Desc: '4680 배터리 양산 가속화 및 2차전지 소재 순환매 확산 시 매물대 상단 목표.',
+                guideTitle: '⏰ 12/17 장 초반 시초가 & 수급 대응법',
+                guideSubtitle: '애프터마켓 11,750원 급등 출발 후 11,870원 고점 안착 여부와 10,280원 지지력이 핵심입니다.',
+                scenATitle: '시나리오 A: 11,870원 전고점 돌파 및 강한 갭 상승 시',
+                scenA: '시초가 추격 매수는 자제하고, 통합 거래대금(전일 251.6억 원) 유지 속에 11,750~11,870원을 지지선으로 전환하는지 확인 후 접근하세요.',
+                scenBTitle: '시나리오 B: 차익 매물 출회로 10,280~11,200원 눌림 시 (베스트)',
+                scenB: '20·60·120일 이평선(11,600원대) 돌파 후 자연스러운 되돌림 구간입니다. 정규장 종가(10,280원) 위에서 지지를 다질 때 분할 매수합니다.',
+                scenCTitle: '시나리오 C: 10,000원 라운드 피겨 이탈 시',
+                scenC: '3분기 누적 영업손실(-110억 원) 부담이 재부각되며 급등분을 모두 반납하는 신호이므로 종가 기준 10,000원 이탈 시 기계적으로 정리합니다.',
+                checklist: [
+                    '장 초반 11,870원 돌파 시 거래대금이 뒷받침되는지 확인했는가?',
+                    '급등 피로감에 따른 조정 시 10,280원~10,000원 지지선을 체크했는가?',
+                    '포항 니켈도금강판 가동률 및 4680 배터리 수주 뉴스를 모니터링 중인가?'
+                ],
+                bars: { stop: '20%', entry: '24%', t1: '28%', t2: '28%' }
             }
         };
 
@@ -732,7 +769,7 @@
                     appState = {
                         ...defaultState,
                         ...parsed,
-                        stocks: parsed.stocks && Object.keys(parsed.stocks).length > 0 ? parsed.stocks : defaultState.stocks
+                        stocks: parsed.stocks && Object.keys(parsed.stocks).length > 0 ? { ...defaultState.stocks, ...parsed.stocks } : defaultState.stocks
                     };
                 }
 
@@ -800,19 +837,19 @@
             const keys = Object.keys(appState.stocks);
             const activeKey = appState.currentStockKey;
 
-            // 탭 개수에 따라 데스크톱 열 개수 유동 조정 (최대 5열)
-            const smCols = keys.length <= 3 ? `sm:grid-cols-${keys.length}` : 'sm:grid-cols-5';
-            container.className = `grid grid-cols-2 ${smCols} gap-1.5 p-1.5 bg-slate-900 rounded-2xl border border-slate-800 w-full`;
+            // 모바일 2열 / 태블릿 3열 / 데스크톱 유동 열 개수 조정 (최대 6열)
+            const mdCols = keys.length <= 3 ? `md:grid-cols-${keys.length}` : (keys.length === 4 ? 'md:grid-cols-4' : (keys.length === 5 ? 'md:grid-cols-5' : 'md:grid-cols-6'));
+            container.className = `grid grid-cols-2 sm:grid-cols-3 ${mdCols} gap-1.5 p-1.5 bg-slate-900 rounded-2xl border border-slate-800 w-full`;
 
             container.innerHTML = keys.map(k => {
                 const item = appState.stocks[k];
                 const isActive = (k === activeKey);
                 const badgeHtml = item.isHolding
-                    ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-400/30 text-amber-200 border border-amber-400/40">보유·${item.horizonType === 'short' ? '단기' : '중기'}</span>`
-                    : `<span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/30 text-indigo-200">${item.horizonType === 'short' ? '단기' : '중기'}</span>`;
+                    ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/30 text-amber-200 border border-amber-400/40 leading-none">보유·${item.horizonType === 'short' ? '단기' : '중기'}</span>`
+                    : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-200 leading-none">${item.horizonType === 'short' ? '단기' : '중기'}</span>`;
 
                 return `
-                    <button id="btn-${k}" onclick="selectStock('${k}')" class="px-2.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 ${isActive ? 'tab-active' : 'tab-inactive'} flex flex-col items-center justify-center gap-1">
+                    <button id="btn-${k}" onclick="selectStock('${k}')" class="px-2 py-2 sm:px-2.5 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 ${isActive ? 'tab-active' : 'tab-inactive'} flex flex-col items-center justify-center gap-1 min-h-[52px]">
                         <span class="truncate max-w-full">${item.name}</span>
                         ${badgeHtml}
                     </button>
