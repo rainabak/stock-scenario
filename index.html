@@ -30,10 +30,6 @@
             border-color: #3b82f6;
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
         }
-        .custom-checkbox:checked {
-            background-color: #3b82f6;
-            border-color: #3b82f6;
-        }
         input[type="range"] {
             -webkit-appearance: none;
             width: 100%;
@@ -53,6 +49,17 @@
             border: 2px solid #ffffff;
         }
     </style>
+
+    <!-- 종목별 외부 데이터 파일 로드 (data/ 폴더 내 개별 JS 파일) -->
+    <script>window.STOCK_DB = window.STOCK_DB || {};</script>
+    <script src="data/LS.js"></script>
+    <script src="data/GAON.js"></script>
+    <script src="data/SKSQ.js"></script>
+    <script src="data/DOOSAN.js"></script>
+    <script src="data/CELL.js"></script>
+    <script src="data/TCC.js"></script>
+    <script src="data/TLB.js"></script>
+    <script src="data/ENKI.js"></script>
 </head>
 <body class="min-h-screen py-4 px-3 sm:py-6 sm:px-6 lg:px-8">
 
@@ -74,7 +81,7 @@
                     </h1>
                 </div>
 
-                <!-- 액션 버튼 그룹 (모바일 2x2 그리드) -->
+                <!-- 액션 버튼 그룹 -->
                 <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
                     <button type="button" id="btn-open-modal" class="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition flex items-center justify-center gap-1.5 shadow-sm">
                         <span>➕</span> 종목 추가
@@ -103,7 +110,7 @@
                 </div>
 
                 <span id="stock-counter" class="hidden md:inline-flex items-center px-2.5 py-1.5 rounded-lg bg-slate-800/80 text-[11px] font-mono text-slate-400 shrink-0">
-                    1 / 6
+                    1 / 8
                 </span>
 
                 <button type="button" id="btn-next-stock" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition shrink-0 flex items-center gap-1">
@@ -133,35 +140,28 @@
             알림 메시지
         </div>
 
-        <!-- =========================================================
-             서브 탭 1: 요약 · 가격밴드
-             ========================================================= -->
+        <!-- 서브 탭 1: 요약 · 가격밴드 -->
         <div id="subview-summary" class="space-y-4 sm:space-y-5">
             <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- 종목 요약 & 현재가 카드 -->
                 <div class="glass-card rounded-2xl p-5 md:col-span-2 flex flex-col justify-between space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                         <div class="space-y-1.5">
                             <div class="flex flex-wrap items-center gap-2">
-                                <h2 id="stock-name" class="text-xl sm:text-2xl font-black text-white">LS ELECTRIC</h2>
-                                <span id="stock-code" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">010120</span>
-                                <span id="stock-horizon-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">
-                                    단기 트레이딩
-                                </span>
+                                <h2 id="stock-name" class="text-xl sm:text-2xl font-black text-white">-</h2>
+                                <span id="stock-code" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">-</span>
+                                <span id="stock-horizon-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">-</span>
                                 <button type="button" id="btn-delete-stock" class="text-xs font-semibold px-2 py-0.5 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition">
                                     🗑️ 삭제
                                 </button>
                             </div>
-                            <p id="stock-tag" class="text-xs sm:text-sm text-blue-400 font-medium">
-                                전력기기 대장주 · AI 데이터센터 배전반/변압기 수주 모멘텀
-                            </p>
+                            <p id="stock-tag" class="text-xs sm:text-sm text-blue-400 font-medium">-</p>
                         </div>
 
                         <div class="flex sm:flex-col items-baseline sm:items-end justify-between sm:justify-start gap-2 shrink-0 border-t sm:border-t-0 border-slate-800 pt-2 sm:pt-0">
-                            <div class="text-[11px] text-slate-400" id="close-date-label">12/2 마감 종가</div>
+                            <div class="text-[11px] text-slate-400" id="close-date-label">기준 마감 종가</div>
                             <div class="flex items-center gap-2">
-                                <span id="close-price" class="text-2xl sm:text-3xl font-black text-white whitespace-nowrap">151,700원</span>
-                                <span id="close-change" class="text-xs font-bold px-2 py-1 rounded-lg bg-rose-500/15 text-rose-400 whitespace-nowrap">+7.36%</span>
+                                <span id="close-price" class="text-2xl sm:text-3xl font-black text-white whitespace-nowrap">-</span>
+                                <span id="close-change" class="text-xs font-bold px-2 py-1 rounded-lg bg-rose-500/15 text-rose-400 whitespace-nowrap">-</span>
                             </div>
                         </div>
                     </div>
@@ -169,33 +169,33 @@
                     <!-- 가격 레인지 시각화 게이지 -->
                     <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
                         <div class="flex justify-between text-[11px] font-semibold text-slate-400">
-                            <span id="gauge-label-stop" class="text-rose-400">방어선</span>
-                            <span id="gauge-label-entry" class="text-amber-300">지지/매수구간</span>
-                            <span id="gauge-label-t1" class="text-emerald-400">1차 목표</span>
-                            <span id="gauge-label-t2" class="text-blue-400">2차 목표</span>
+                            <span class="text-rose-400">방어선</span>
+                            <span class="text-amber-300">지지/매수구간</span>
+                            <span class="text-emerald-400">1차 목표</span>
+                            <span class="text-blue-400">2차 목표</span>
                         </div>
                         <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden flex p-0.5 border border-slate-800">
-                            <div id="bar-stop" class="h-full bg-rose-500 rounded-l-full transition-all duration-300" style="width: 22%;"></div>
-                            <div id="bar-entry" class="h-full bg-amber-400 transition-all duration-300" style="width: 26%;"></div>
-                            <div id="bar-t1" class="h-full bg-emerald-500 transition-all duration-300" style="width: 27%;"></div>
-                            <div id="bar-t2" class="h-full bg-blue-500 rounded-r-full transition-all duration-300" style="width: 25%;"></div>
+                            <div class="h-full bg-rose-500 rounded-l-full" style="width: 22%;"></div>
+                            <div class="h-full bg-amber-400" style="width: 26%;"></div>
+                            <div class="h-full bg-emerald-500" style="width: 27%;"></div>
+                            <div class="h-full bg-blue-500 rounded-r-full" style="width: 25%;"></div>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs font-mono">
                             <div class="bg-slate-900/80 px-2.5 py-1.5 rounded-lg border border-rose-500/20 flex justify-between sm:block">
                                 <span class="text-[10px] text-slate-400 sm:block">방어선</span>
-                                <span id="range-stop" class="text-rose-400 font-bold">141,000</span>
+                                <span id="range-stop" class="text-rose-400 font-bold">-</span>
                             </div>
                             <div class="bg-slate-900/80 px-2.5 py-1.5 rounded-lg border border-amber-500/20 flex justify-between sm:block">
                                 <span class="text-[10px] text-slate-400 sm:block">매수/지지</span>
-                                <span id="range-entry" class="text-amber-300 font-bold">145k~149k</span>
+                                <span id="range-entry" class="text-amber-300 font-bold">-</span>
                             </div>
                             <div class="bg-slate-900/80 px-2.5 py-1.5 rounded-lg border border-emerald-500/20 flex justify-between sm:block">
                                 <span class="text-[10px] text-slate-400 sm:block">1차 목표</span>
-                                <span id="range-t1" class="text-emerald-400 font-bold">165,000</span>
+                                <span id="range-t1" class="text-emerald-400 font-bold">-</span>
                             </div>
                             <div class="bg-slate-900/80 px-2.5 py-1.5 rounded-lg border border-blue-500/20 flex justify-between sm:block">
                                 <span class="text-[10px] text-slate-400 sm:block">2차 목표</span>
-                                <span id="range-t2" class="text-blue-400 font-bold">175,000</span>
+                                <span id="range-t2" class="text-blue-400 font-bold">-</span>
                             </div>
                         </div>
                     </div>
@@ -207,20 +207,20 @@
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Risk / Reward Ratio</span>
                         <div class="mt-2 flex items-baseline gap-2">
                             <span id="rr-ratio" class="text-3xl font-black text-emerald-400">1 : 1.75</span>
-                            <span id="rr-badge" class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">양호한 손익비</span>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">손익비 분석</span>
                         </div>
-                        <p id="rr-desc" class="text-xs text-slate-400 mt-2 leading-relaxed">
-                            기준가 대비 손실 제한 폭(-7.0%)보다 1·2차 목표 수익 기대치(+8.8% ~ +15.4%)가 우위에 있습니다.
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                            기준가 대비 손실 제한 폭보다 1·2차 목표 수익 기대치 우위 여부를 점검합니다.
                         </p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-700/70 space-y-1.5 text-xs">
                         <div class="flex justify-between">
                             <span class="text-slate-400">매매 성격</span>
-                            <span id="rr-style" class="font-bold text-white">주도주 추세 추종</span>
+                            <span id="rr-style" class="font-bold text-white">-</span>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-slate-400">권장 비중</span>
-                            <span id="rr-weight" class="font-bold text-blue-400">계좌 내 20~25%</span>
+                            <span id="rr-weight" class="font-bold text-blue-400">-</span>
                         </div>
                     </div>
                 </div>
@@ -228,64 +228,56 @@
 
             <!-- 4대 핵심 가격 상세 카드 -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <!-- 방어선 -->
                 <div class="glass-card rounded-2xl p-4 border-l-4 border-l-rose-500">
                     <div class="flex items-center justify-between">
-                        <span id="card-stop-label" class="text-xs font-bold text-rose-400">Stop Loss · 방어 기준선</span>
-                        <span id="card-stop-pct" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">-7.0%</span>
+                        <span class="text-xs font-bold text-rose-400">Stop Loss · 방어 기준선</span>
+                        <span id="card-stop-pct" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">-</span>
                     </div>
-                    <div id="card-stop-price" class="text-lg sm:text-xl font-black text-white mt-1.5">141,000원</div>
-                    <p id="card-stop-desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">직전 갭 상승 기준선 이탈 시 리스크 관리.</p>
+                    <div id="card-stop-price" class="text-lg sm:text-xl font-black text-white mt-1.5">-</div>
+                    <p id="card-stop-desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">-</p>
                 </div>
 
-                <!-- 권장 진입 / 지지 구간 -->
                 <div class="glass-card rounded-2xl p-4 border-l-4 border-l-amber-400">
                     <div class="flex items-center justify-between">
-                        <span id="card-entry-label" class="text-xs font-bold text-amber-300">Entry · 권장 눌림목</span>
-                        <span id="card-entry-pct" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-200">-3.1%</span>
+                        <span class="text-xs font-bold text-amber-300">Entry · 권장 눌림목</span>
+                        <span id="card-entry-pct" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-200">-</span>
                     </div>
-                    <div id="card-entry-price" class="text-lg sm:text-xl font-black text-white mt-1.5">145,000 ~ 149,000원</div>
-                    <p id="card-entry-desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">장 초반 차익 매물 소화 후 지지 확인 구간.</p>
+                    <div id="card-entry-price" class="text-lg sm:text-xl font-black text-white mt-1.5">-</div>
+                    <p id="card-entry-desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">-</p>
                 </div>
 
-                <!-- 1차 목표가 -->
                 <div class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-500">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-emerald-400">1st Target · 1차 목표</span>
-                        <span id="card-t1-pct" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">+8.8%</span>
+                        <span id="card-t1-pct" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">-</span>
                     </div>
-                    <div id="card-t1-price" class="text-lg sm:text-xl font-black text-white mt-1.5">165,000원</div>
-                    <p id="card-t1-desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">전일 고점 돌파 후 1차 분할 익절 권장 구간.</p>
+                    <div id="card-t1-price" class="text-lg sm:text-xl font-black text-white mt-1.5">-</div>
+                    <p id="card-t1-desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">-</p>
                 </div>
 
-                <!-- 2차 목표가 -->
                 <div class="glass-card rounded-2xl p-4 border-l-4 border-l-blue-500">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-blue-400">2nd Target · 2차 목표</span>
-                        <span id="card-t2-pct" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-blue-500/15 text-blue-300">+15.4%</span>
+                        <span id="card-t2-pct" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-blue-500/15 text-blue-300">-</span>
                     </div>
-                    <div id="card-t2-price" class="text-lg sm:text-xl font-black text-white mt-1.5">175,000원</div>
-                    <p id="card-t2-desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">수급 연속 유입 시 상단 저항 돌파 목표.</p>
+                    <div id="card-t2-price" class="text-lg sm:text-xl font-black text-white mt-1.5">-</div>
+                    <p id="card-t2-desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">-</p>
                 </div>
             </section>
         </div>
 
-        <!-- =========================================================
-             서브 탭 2: 손익 시뮬레이터 & 분할 매매 플랜
-             ========================================================= -->
+        <!-- 서브 탭 2: 손익 시뮬레이터 -->
         <div id="subview-sim" class="hidden space-y-4 sm:space-y-5">
             <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <!-- 좌측: 입력 및 실시간 손익 결과 -->
                 <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-5">
                     <div>
                         <h3 id="sim-header-title" class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                            <span>💰</span> 보유 포지션 수익 &amp; 방어선 계산기
+                            <span>💰</span> 포지션 손익 시뮬레이터
                         </h3>
-                        <p id="sim-header-desc" class="text-xs text-slate-400 mt-1">
-                            실제 매수 평균단가와 보유 수량을 입력하면 목표가 도달 시 수익금과 방어선 이탈 시 손익을 계산합니다.
+                        <p class="text-xs text-slate-400 mt-1">
+                            실제 매수 평균단가와 보유 수량(또는 신규 투자 예정액)을 입력해 목표가·방어선 도달 시 손익을 계산합니다.
                         </p>
 
-                        <!-- 보유 종목용 입력 폼 -->
                         <div id="holding-inputs" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                             <div>
                                 <label for="my-avg-price" class="block text-xs font-bold text-slate-300 mb-1.5">내 평균 매수가 (원)</label>
@@ -297,7 +289,6 @@
                             </div>
                         </div>
 
-                        <!-- 신규 종목용 입력 폼 -->
                         <div id="new-entry-inputs" class="hidden mt-4 space-y-3.5">
                             <div>
                                 <label for="invest-amount" class="block text-xs font-bold text-slate-300 mb-1.5">투자 예정 금액 (원)</label>
@@ -316,70 +307,66 @@
                         </div>
                     </div>
 
-                    <!-- 계산 결과 요약 카드 -->
                     <div class="space-y-3 pt-4 border-t border-slate-800">
                         <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-900/90 px-3.5 py-2.5 rounded-xl border border-slate-800">
-                            <span id="sim-summary-left" class="text-slate-300 font-semibold">총 매수원금: 4,140,000원</span>
-                            <span id="sim-summary-right" class="font-bold text-emerald-400">현재 평가손익: +411,000원 (+9.93%)</span>
+                            <span id="sim-summary-left" class="text-slate-300 font-semibold">-</span>
+                            <span id="sim-summary-right" class="font-bold text-emerald-400">-</span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                             <div class="p-3 rounded-xl bg-slate-900/80 border border-rose-500/20">
                                 <div class="text-[11px] text-rose-300">방어선 이탈 시</div>
-                                <div id="sim-stop-loss" class="text-base sm:text-lg font-black text-rose-400 mt-0.5 break-all">+90,000원</div>
-                                <div id="sim-stop-pct" class="text-[11px] font-mono text-rose-300 mt-0.5">+2.17%</div>
+                                <div id="sim-stop-loss" class="text-base sm:text-lg font-black text-rose-400 mt-0.5 break-all">-</div>
+                                <div id="sim-stop-pct" class="text-[11px] font-mono text-rose-300 mt-0.5">-</div>
                             </div>
                             <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/20">
                                 <div class="text-[11px] text-emerald-300">1차 목표 도달 시</div>
-                                <div id="sim-t1-profit" class="text-base sm:text-lg font-black text-emerald-400 mt-0.5 break-all">+810,000원</div>
-                                <div id="sim-t1-pct" class="text-[11px] font-mono text-emerald-300 mt-0.5">+19.57%</div>
+                                <div id="sim-t1-profit" class="text-base sm:text-lg font-black text-emerald-400 mt-0.5 break-all">-</div>
+                                <div id="sim-t1-pct" class="text-[11px] font-mono text-emerald-300 mt-0.5">-</div>
                             </div>
                             <div class="p-3 rounded-xl bg-slate-900/80 border border-blue-500/20">
                                 <div class="text-[11px] text-blue-300">2차 목표 도달 시</div>
-                                <div id="sim-t2-profit" class="text-base sm:text-lg font-black text-blue-400 mt-0.5 break-all">+1,110,000원</div>
-                                <div id="sim-t2-pct" class="text-[11px] font-mono text-blue-300 mt-0.5">+26.81%</div>
+                                <div id="sim-t2-profit" class="text-base sm:text-lg font-black text-blue-400 mt-0.5 break-all">-</div>
+                                <div id="sim-t2-pct" class="text-[11px] font-mono text-blue-300 mt-0.5">-</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 우측: 분할 매매 실행 플랜 -->
                 <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between">
                     <div>
-                        <h4 id="plan-header-title" class="text-base font-black text-white mb-1.5">📋 분할 매매 실행 플랜</h4>
+                        <h4 class="text-base font-black text-white mb-1.5">📋 분할 매매 실행 플랜</h4>
                         <p class="text-xs text-slate-400 mb-4">설정된 수량을 기준으로 구간별 분할 매수·익절 수량을 제안합니다.</p>
                         <div class="bg-slate-900/70 p-3.5 rounded-xl border border-slate-800">
                             <ul id="execution-plan" class="text-xs text-slate-300 space-y-1"></ul>
                         </div>
                     </div>
                     <div class="mt-4 p-3 rounded-xl bg-blue-500/10 border border-blue-500/25 text-xs text-blue-200 leading-relaxed">
-                        💡 입력한 평단가와 수량은 브라우저 로컬에 자동 저장되며, 상단 <strong>설정 링크 공유</strong> 버튼으로 모바일에 그대로 불러올 수 있습니다.
+                        💡 종목별 원본 데이터는 <code>data/</code> 폴더의 개별 <code>.js</code> 파일에서 관리됩니다.
                     </div>
                 </div>
             </section>
         </div>
 
-        <!-- =========================================================
-             서브 탭 3: 장중 · 수급 대응 시나리오 & 체크리스트
-             ========================================================= -->
+        <!-- 서브 탭 3: 장중 · 수급 대응 시나리오 & 체크리스트 -->
         <div id="subview-guide" class="hidden space-y-4 sm:space-y-5">
             <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 <div class="lg:col-span-7 glass-card rounded-2xl p-5 space-y-4">
                     <div>
-                        <h3 id="guide-title" class="text-base sm:text-lg font-black text-white">⏰ 장 초반 시초가 &amp; 수급 대응법</h3>
-                        <p id="guide-subtitle" class="text-xs text-slate-400 mt-1">시초가 위치와 외국인·기관 수급 유지 여부에 따른 상황별 행동 지침입니다.</p>
+                        <h3 class="text-base sm:text-lg font-black text-white">⏰ 장 초반 시초가 &amp; 수급 대응법</h3>
+                        <p class="text-xs text-slate-400 mt-1">시초가 위치와 외국인·기관 수급 유지 여부에 따른 상황별 행동 지침입니다.</p>
 
                         <div class="mt-4 space-y-3">
                             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/25">
-                                <div id="scen-a-title" class="text-xs font-extrabold text-emerald-400 mb-1">시나리오 A: 갭 상승 출발 시</div>
+                                <div class="text-xs font-extrabold text-emerald-400 mb-1">시나리오 A: 강세 돌파 출발 시</div>
                                 <p id="scen-a-text" class="text-xs text-slate-300 leading-relaxed"></p>
                             </div>
                             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/25">
-                                <div id="scen-b-title" class="text-xs font-extrabold text-amber-300 mb-1">시나리오 B: 눌림목 지지 확인 시</div>
+                                <div class="text-xs font-extrabold text-amber-300 mb-1">시나리오 B: 눌림목 지지 확인 시</div>
                                 <p id="scen-b-text" class="text-xs text-slate-300 leading-relaxed"></p>
                             </div>
                             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-rose-500/25">
-                                <div id="scen-c-title" class="text-xs font-extrabold text-rose-400 mb-1">시나리오 C: 방어선 이탈 시</div>
+                                <div class="text-xs font-extrabold text-rose-400 mb-1">시나리오 C: 방어선 이탈 시</div>
                                 <p id="scen-c-text" class="text-xs text-slate-300 leading-relaxed"></p>
                             </div>
                         </div>
@@ -394,25 +381,19 @@
                             <div id="checklist-container" class="space-y-3"></div>
                         </div>
                     </div>
-                    <div class="mt-4 p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400">
-                        ※ 체크박스 점검 상태는 종목별로 자동 저장됩니다.
-                    </div>
                 </div>
             </section>
         </div>
 
-        <!-- =========================================================
-             서브 탭 4: 기업 심층 리포트
-             ========================================================= -->
+        <!-- 서브 탭 4: 기업 심층 리포트 -->
         <div id="subview-report" class="hidden space-y-5">
-            <!-- 일반 종목용 핵심 브리핑 카드 -->
             <div id="generic-report-card" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
                     <div>
                         <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">종목 핵심 브리핑</span>
-                        <h3 id="gen-rep-title" class="text-lg sm:text-xl font-black text-white mt-1.5">LS ELECTRIC 핵심 투자 브리핑</h3>
+                        <h3 id="gen-rep-title" class="text-lg sm:text-xl font-black text-white mt-1.5">-</h3>
                     </div>
-                    <span id="gen-rep-horizon" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">단기 트레이딩</span>
+                    <span id="gen-rep-horizon" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">-</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                     <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
@@ -430,7 +411,7 @@
                 </div>
             </div>
 
-            <!-- TCC스틸 전용 기업 심층 리포트 (3단 세부 탭) -->
+            <!-- TCC스틸 전용 심층 리포트 -->
             <div id="tcc-full-report" class="hidden space-y-4">
                 <div class="grid grid-cols-3 gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800">
                     <button type="button" data-tccpill="tech" class="tcc-pill-btn py-2 px-2 rounded-lg text-xs font-bold bg-emerald-600 text-white transition">
@@ -444,7 +425,6 @@
                     </button>
                 </div>
 
-                <!-- TCC 파트 A: 시세 · 기술적 분석 -->
                 <div id="tcc-view-tech" class="space-y-4">
                     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                         <div class="glass-card rounded-2xl p-4">
@@ -468,159 +448,72 @@
                             <div class="text-[11px] text-slate-400 mt-1">저 6,310 ~ 고 25,400원</div>
                         </div>
                     </section>
-
-                    <section class="glass-card rounded-2xl p-5 space-y-3">
-                        <h3 class="text-base font-black text-white">📌 Executive Summary — 3줄 핵심 투자 테시스</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                                <div class="text-xs font-bold text-rose-400 mb-1">01. 애프터마켓 장대양봉</div>
-                                <p class="text-xs text-slate-300 leading-relaxed">12월 16일 애프터마켓 11,750원(+16.22%) 급등으로 20·60·120일 이평선 밀집 구간(11,600원대) 돌파 테스트.</p>
-                            </div>
-                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                                <div class="text-xs font-bold text-amber-300 mb-1">02. 외형 성장 vs 고정비 과도기</div>
-                                <p class="text-xs text-slate-300 leading-relaxed">2026년 3분기 누적 매출 5,477억 원 달성, 포항 증설 감가상각비 부담으로 누적 영업손실 110억 원 통과 중.</p>
-                            </div>
-                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                                <div class="text-xs font-bold text-blue-400 mb-1">03. 4680 가동률 레버리지</div>
-                                <p class="text-xs text-slate-300 leading-relaxed">원통형 캔 가공업체향 니켈도금강판 핵심 공급사로서 2027년 4680 양산 가속화 시 이익 레버리지 극대화.</p>
-                            </div>
-                        </div>
-                        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
-                            <strong>💡 기술적 체크:</strong> 이평선(5일 10,032 / 20일 11,720 / 60일 11,613 / 120일 11,609원) 밀집 구간 돌파 후 <strong class="text-white">11,870원 고점 안착 여부</strong>와 조정 시 <strong class="text-white">10,280~10,000원 지지력</strong> 확인이 핵심입니다.
-                        </div>
-                    </section>
                 </div>
 
-                <!-- TCC 파트 B: 실적 추이 & PBR·가동률 밸류에이션 -->
                 <div id="tcc-view-val" class="hidden space-y-4">
                     <section class="glass-card rounded-2xl p-5 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <h3 class="text-base font-black text-white">🎛️ PBR &amp; 포항 공장 가동률 적정주가 시뮬레이터</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">목표 PBR과 니켈도금강판 가동률 가정에 따른 추정 적정주가를 계산합니다.</p>
-                            </div>
+                            <h3 class="text-base font-black text-white">🎛️ PBR &amp; 포항 공장 가동률 적정주가 시뮬레이터</h3>
                             <div class="flex flex-wrap gap-1.5">
-                                <button type="button" data-pbr="1.1" data-util="58" class="tcc-preset-btn px-2.5 py-1 text-xs font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">🐻 Bear (1.1배)</button>
-                                <button type="button" data-pbr="1.5" data-util="72" class="tcc-preset-btn px-2.5 py-1 text-xs font-bold rounded-lg bg-blue-600 hover:bg-blue-500 text-white">⚖️ Base (1.5배)</button>
-                                <button type="button" data-pbr="2.2" data-util="88" class="tcc-preset-btn px-2.5 py-1 text-xs font-bold rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30">🐂 Bull (2.2배)</button>
+                                <button type="button" data-pbr="1.1" data-util="58" class="tcc-preset-btn px-2.5 py-1 text-xs font-bold rounded-lg bg-slate-800 text-slate-300">🐻 Bear (1.1배)</button>
+                                <button type="button" data-pbr="1.5" data-util="72" class="tcc-preset-btn px-2.5 py-1 text-xs font-bold rounded-lg bg-blue-600 text-white">⚖️ Base (1.5배)</button>
+                                <button type="button" data-pbr="2.2" data-util="88" class="tcc-preset-btn px-2.5 py-1 text-xs font-bold rounded-lg bg-rose-500/20 text-rose-300">🐂 Bull (2.2배)</button>
                             </div>
                         </div>
-
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-900/70 p-4 rounded-xl border border-slate-800">
                             <div>
                                 <div class="flex justify-between text-xs mb-1.5">
-                                    <span class="font-bold text-slate-300">목표 PBR 배수 (현재 1.37배)</span>
+                                    <span class="font-bold text-slate-300">목표 PBR 배수</span>
                                     <span id="tcc-val-pbr" class="font-mono font-bold text-blue-400">1.50배</span>
                                 </div>
                                 <input id="tcc-input-pbr" type="range" min="0.8" max="3.0" step="0.05" value="1.50">
                             </div>
                             <div>
                                 <div class="flex justify-between text-xs mb-1.5">
-                                    <span class="font-bold text-slate-300">니켈도금강판 가동률 (BEP 약 70%)</span>
+                                    <span class="font-bold text-slate-300">니켈도금강판 가동률</span>
                                     <span id="tcc-val-util" class="font-mono font-bold text-emerald-400">72%</span>
                                 </div>
                                 <input id="tcc-input-util" type="range" min="45" max="100" step="1" value="72">
                             </div>
                         </div>
-
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-blue-500/30">
                                 <div class="text-[11px] text-slate-400">추정 적정주가</div>
-                                <div id="tcc-out-target" class="text-lg sm:text-xl font-black text-white mt-1">12,855원</div>
+                                <div id="tcc-out-target" class="text-lg font-black text-white mt-1">12,855원</div>
                             </div>
                             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
                                 <div class="text-[11px] text-slate-400">애프터(11,750원) 대비</div>
-                                <div id="tcc-out-upside" class="text-lg sm:text-xl font-black text-emerald-400 mt-1">+9.40%</div>
+                                <div id="tcc-out-upside" class="text-lg font-black text-emerald-400 mt-1">+9.40%</div>
                             </div>
                             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
                                 <div class="text-[11px] text-slate-400">정규장(10,280원) 대비</div>
-                                <div id="tcc-out-upside-reg" class="text-lg sm:text-xl font-black text-blue-400 mt-1">+25.05%</div>
+                                <div id="tcc-out-upside-reg" class="text-lg font-black text-blue-400 mt-1">+25.05%</div>
                             </div>
                             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
                                 <div class="text-[11px] text-slate-400">추정 분기 영업이익</div>
-                                <div id="tcc-out-op" class="text-lg sm:text-xl font-black text-emerald-400 mt-1">+8억 원</div>
+                                <div id="tcc-out-op" class="text-lg font-black text-emerald-400 mt-1">+8억 원</div>
                             </div>
                         </div>
                     </section>
                 </div>
 
-                <!-- TCC 파트 C: 피어 비교 & Bull vs Bear 리스크 -->
                 <div id="tcc-view-peer" class="hidden space-y-4">
-                    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                        <div class="lg:col-span-7 glass-card rounded-2xl p-5">
-                            <h3 class="text-base font-black text-white mb-3">⚖️ 원통형 배터리 캔 밸류체인 피어(Peer) 비교</h3>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-xs text-left border-collapse">
-                                    <thead>
-                                        <tr class="border-b border-slate-800 text-slate-400 bg-slate-900/70">
-                                            <th class="py-2 px-2.5">구분</th>
-                                            <th class="py-2 px-2.5 text-white font-bold">TCC스틸</th>
-                                            <th class="py-2 px-2.5">상신이디피</th>
-                                            <th class="py-2 px-2.5">동원시스템즈</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-slate-800/80 text-slate-300">
-                                        <tr>
-                                            <td class="py-2.5 px-2.5 text-slate-400">역할</td>
-                                            <td class="py-2.5 px-2.5 font-bold text-white">니켈도금강판 원소재</td>
-                                            <td class="py-2.5 px-2.5">원통형·각형 캔 가공</td>
-                                            <td class="py-2.5 px-2.5">패키징 + 캔 가공</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="py-2.5 px-2.5 text-slate-400">시총</td>
-                                            <td class="py-2.5 px-2.5 font-bold text-white">약 3,080억</td>
-                                            <td class="py-2.5 px-2.5">약 3,046억</td>
-                                            <td class="py-2.5 px-2.5">약 6,277억</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="py-2.5 px-2.5 text-slate-400">밸류</td>
-                                            <td class="py-2.5 px-2.5 font-bold text-blue-400">PBR 1.37배</td>
-                                            <td class="py-2.5 px-2.5">PER 50배 내외</td>
-                                            <td class="py-2.5 px-2.5">PER 12배 내외</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-5 glass-card rounded-2xl p-5 space-y-3">
-                            <h3 class="text-base font-black text-white">🎯 Bull vs Bear 핵심 포인트</h3>
-                            <div class="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
-                                <div class="text-xs font-extrabold text-emerald-400 mb-1">🟢 Bull Case (상승 촉매)</div>
-                                <ul class="text-xs text-slate-300 space-y-1 list-disc pl-4 leading-relaxed">
-                                    <li>4680 배터리 양산 가속화 시 포항 증설 라인 이익 레버리지 폭발</li>
-                                    <li>11,750원 돌파로 단기 역배열 탈피 및 2차전지 소재 순환매 유입</li>
-                                </ul>
-                            </div>
-                            <div class="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/30">
-                                <div class="text-xs font-extrabold text-rose-400 mb-1">🔴 Bear Case (주의 리스크)</div>
-                                <ul class="text-xs text-slate-300 space-y-1 list-disc pl-4 leading-relaxed">
-                                    <li>3분기 누적 영업손실 110억 원 기록 중으로 흑자 전환 지연 시 부담</li>
-                                    <li>단기 16%대 급등 이후 11,870~12,000원 매물대 차익 출회 가능성</li>
-                                </ul>
-                            </div>
-                        </div>
+                    <section class="glass-card rounded-2xl p-5">
+                        <h3 class="text-base font-black text-white mb-2">⚖️ 원통형 배터리 캔 피어 비교</h3>
+                        <p class="text-xs text-slate-300">TCC스틸(원소재 니켈도금강판, PBR 1.37배) vs 상신이디피(캔 가공, PER 50배) vs 동원시스템즈(패키징+캔 가공, PER 12배)</p>
                     </section>
                 </div>
             </div>
         </div>
-
-        <!-- 하단 면책 조항 -->
-        <footer class="text-center text-[11px] text-slate-500 pt-2 pb-6">
-            ※ 본 대시보드는 제시된 기준가 및 공시·시황 데이터를 바탕으로 구성된 개인 매매 시나리오 시뮬레이터이며, 최종 투자 판단과 책임은 투자자 본인에게 있습니다.
-        </footer>
     </div>
 
-    <!-- =========================================================
-         신규 종목 추가 모달 창
-         ========================================================= -->
+    <!-- 신규 종목 추가 모달 -->
     <div id="add-stock-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="glass-card rounded-2xl w-full max-w-lg p-5 sm:p-6 space-y-4 my-auto border border-slate-700">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 class="text-base sm:text-lg font-black text-white">➕ 새 매매 시나리오 종목 추가</h3>
                 <button type="button" id="btn-close-modal" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
             </div>
-
             <form id="add-stock-form" class="space-y-3.5 text-xs">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -632,7 +525,6 @@
                         <input type="text" id="new-code" placeholder="예: 062040" class="w-full px-3 py-2 rounded-xl">
                     </div>
                 </div>
-
                 <div>
                     <label class="block font-bold text-slate-300 mb-1">투자 시계</label>
                     <select id="new-horizon" class="w-full px-3 py-2 rounded-xl">
@@ -640,39 +532,36 @@
                         <option value="중기 보유">중기 보유 (3~6개월)</option>
                     </select>
                 </div>
-
                 <div>
-                    <label class="block font-bold text-slate-300 mb-1">핵심 투자 포인트 (한 줄 요약)</label>
-                    <input type="text" id="new-tag" placeholder="예: 변압기 수출 호조 및 AI 전력 인프라 수혜" class="w-full px-3 py-2 rounded-xl">
+                    <label class="block font-bold text-slate-300 mb-1">핵심 투자 포인트</label>
+                    <input type="text" id="new-tag" placeholder="한 줄 요약 입력" class="w-full px-3 py-2 rounded-xl">
                 </div>
-
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     <div>
                         <label class="block font-bold text-slate-300 mb-1">현재(기준)가 *</label>
-                        <input type="number" id="new-close" required placeholder="50000" class="w-full px-3 py-2 rounded-xl">
+                        <input type="number" id="new-close" required class="w-full px-3 py-2 rounded-xl">
                     </div>
                     <div>
                         <label class="block font-bold text-rose-400 mb-1">방어(손절)가 *</label>
-                        <input type="number" id="new-stop" required placeholder="46000" class="w-full px-3 py-2 rounded-xl">
+                        <input type="number" id="new-stop" required class="w-full px-3 py-2 rounded-xl">
                     </div>
                     <div>
-                        <label class="block font-bold text-amber-300 mb-1">지지(매수) 하단 *</label>
-                        <input type="number" id="new-entry-min" required placeholder="48000" class="w-full px-3 py-2 rounded-xl">
+                        <label class="block font-bold text-amber-300 mb-1">지지 하단 *</label>
+                        <input type="number" id="new-entry-min" required class="w-full px-3 py-2 rounded-xl">
                     </div>
                     <div>
-                        <label class="block font-bold text-amber-300 mb-1">지지(매수) 상단 *</label>
-                        <input type="number" id="new-entry-max" required placeholder="49500" class="w-full px-3 py-2 rounded-xl">
+                        <label class="block font-bold text-amber-300 mb-1">지지 상단 *</label>
+                        <input type="number" id="new-entry-max" required class="w-full px-3 py-2 rounded-xl">
                     </div>
                     <div>
                         <label class="block font-bold text-emerald-400 mb-1">1차 목표가 *</label>
-                        <input type="number" id="new-t1" required placeholder="55000" class="w-full px-3 py-2 rounded-xl">
+                        <input type="number" id="new-t1" required class="w-full px-3 py-2 rounded-xl">
                     </div>
                     <div>
                         <label class="block font-bold text-blue-400 mb-1">2차 목표가 *</label>
-                        <input type="number" id="new-t2" required placeholder="60000" class="w-full px-3 py-2 rounded-xl">
+                        <input type="number" id="new-t2" required class="w-full px-3 py-2 rounded-xl">
                     </div>
                 </div>
-
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
                     <button type="button" id="btn-cancel-modal" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">취소</button>
                     <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold">시나리오 저장</button>
@@ -681,292 +570,63 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         JSON 데이터 내보내기 / 불러오기 모달 창
-         ========================================================= -->
+    <!-- JSON 백업 모달 -->
     <div id="json-backup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="glass-card rounded-2xl w-full max-w-lg p-5 sm:p-6 space-y-4 my-auto border border-slate-700">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 class="text-base sm:text-lg font-black text-white">💾 JSON 데이터 내보내기 / 불러오기</h3>
                 <button type="button" id="btn-close-json-modal" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
             </div>
-
-            <p class="text-xs text-slate-400 leading-relaxed">
-                현재 등록된 모든 종목 시나리오와 보유 평단가·수량 데이터를 JSON 텍스트로 복사해 백업하거나, 저장해 둔 JSON을 붙여넣어 즉시 복원할 수 있습니다.
-            </p>
-
-            <div>
-                <textarea id="json-data-textarea" rows="8" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-emerald-300 focus:outline-none focus:border-blue-500" placeholder="여기에 JSON 데이터가 표시됩니다..."></textarea>
-            </div>
-
+            <textarea id="json-data-textarea" rows="8" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-emerald-300 focus:outline-none"></textarea>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-800 text-xs">
-                <button type="button" id="btn-copy-json" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition">
-                    📋 JSON 복사
-                </button>
-                <button type="button" id="btn-download-json" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold transition">
-                    ⬇️ 파일 다운로드
-                </button>
-                <button type="button" id="btn-import-json" class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition">
-                    📥 데이터 덮어쓰기
-                </button>
+                <button type="button" id="btn-copy-json" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold">📋 JSON 복사</button>
+                <button type="button" id="btn-download-json" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold">⬇️ 파일 다운로드</button>
+                <button type="button" id="btn-import-json" class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold">📥 데이터 덮어쓰기</button>
             </div>
         </div>
     </div>
 
     <script>
         (function() {
-            const STORAGE_KEY = 'trading_scenario_v6_state';
+            const STORAGE_KEY = 'trading_scenario_split_v1';
 
-            // 기본 6종목 데이터 (2026.12.16 애프터마켓 마감 기준 최신화)
-            const DEFAULT_STOCKS = {
-                LS: {
-                    name: 'LS ELECTRIC',
-                    code: '010120',
-                    isHolding: true,
+            // data/*.js 파일이 정상 로드되지 않은 환경에서도 오류가 나지 않도록 최소 안전 폴백 제공
+            const FALLBACK_STOCK = {
+                SAMPLE: {
+                    name: '샘플 종목 (data 폴더 연결 확인)',
+                    code: '000000',
+                    isHolding: false,
                     horizonLabel: '단기 트레이딩',
-                    tag: '전력기기 대장주 · 12.16 애프터 148,400원(+1.92%) / 컨센서스 목표 253,895원',
-                    closeDateLabel: '12/16 애프터 마감',
-                    closePrice: 148400,
-                    closeChange: '+1.92%',
-                    stop: 139400,
-                    entryMin: 143800,
-                    entryMax: 146000,
-                    t1: 155000,
-                    t2: 168000,
-                    stopDesc: '12.16 장중 저점(139,400원) 이탈 시 단기 추세 훼손 리스크 관리.',
-                    entryDesc: '60일선(143,815원) ~ 20일선(144,975원) 및 12.15 종가 지지 구간.',
-                    t1Desc: '직전 매물대 상단 돌파 후 1차 분할 익절(50%) 권장 구간.',
-                    t2Desc: '외국인·기관 수급 지속 시 상단 저항 돌파 목표 (컨센서스 25.3만 원).',
-                    rrStyle: '주도주 추세 추종',
-                    rrWeight: '계좌 내 20~25%',
-                    scenA: '시초가가 12.16 장중 고점(149,200원) 및 150,000원 선을 강하게 돌파 출발 시 155,000원 부근에서 보유 물량의 절반을 분할 익절합니다.',
-                    scenB: '오전 장 차익 매물로 20일선(144,975원)~60일선(143,815원) 구간까지 눌린 뒤 지지를 확인하면 잔여 물량을 홀딩합니다.',
-                    scenC: '12.16 장중 저점인 139,400원을 종가 기준으로 하회하면 리스크 관리를 위해 비중을 정리합니다.',
-                    checklist: [
-                        '12.16 고점(149,200원) 돌파 시 거래량 증가 여부 확인',
-                        '20일선(144,975원) 및 60일선(143,815원) 지지력 점검',
-                        '139,400원 이탈 시 손절/익절 보호 원칙 준수'
-                    ]
-                },
-                GAON: {
-                    name: '가온전선',
-                    code: '000500',
-                    isHolding: true,
-                    horizonLabel: '단기 트레이딩',
-                    tag: '전선 테마 탄력주 · 12.16 애프터 238,000원(+3.70%) / 컨센서스 목표 300,000원',
-                    closeDateLabel: '12/16 애프터 마감',
-                    closePrice: 238000,
-                    closeChange: '+3.70%',
-                    stop: 223000,
-                    entryMin: 233000,
-                    entryMax: 235500,
-                    t1: 245000,
-                    t2: 265000,
-                    stopDesc: '12.16 장중 저점(223,000원) 이탈 시 변동성 급락 방어.',
-                    entryDesc: '정규장 종가(235,500원) 및 5일선(234,800원)·20일선(233,387원) 밀집 지지선.',
-                    t1Desc: '120일 이평선(244,983원) 돌파 및 안착 테스트 1차 익절 구간.',
-                    t2Desc: '120일선 돌파 이후 컨센서스(300,000원) 방향 2차 슈팅 목표.',
-                    rrStyle: '고변동성 모멘텀 스윙',
-                    rrWeight: '계좌 내 10~15%',
-                    scenA: '시초가 강세로 120일 이평선(245,000원)을 돌파할 경우 245,000~250,000원 구간에서 보유 수량의 절반을 분할 익절합니다.',
-                    scenB: '정규장 종가(235,500원) 및 20일선(233,387원) 부근에서 지지를 확인하면 익절 보호선을 229,500원(전일 기준가)으로 상향합니다.',
-                    scenC: '변동성이 큰 전선주 특성상 12.16 저점(223,000원) 이탈 시 미련 없이 즉시 청산해 계좌 손실을 차단합니다.',
-                    checklist: [
-                        '120일 이평선(244,983원) 저항 돌파 시 거래대금 확인',
-                        '245,000원 도달 시 1차 분할 익절 실행',
-                        '223,000원 종가 이탈 시 기계적 청산 원칙 준수'
-                    ]
-                },
-                SKSQ: {
-                    name: 'SK스퀘어',
-                    code: '402340',
-                    isHolding: false,
-                    horizonLabel: '중기 보유 (3~6개월)',
-                    tag: '반도체 밸류업 대장 · 12.16 애프터 706,000원(+4.13%) / 컨센서스 목표 1,425,000원',
-                    closeDateLabel: '12/16 애프터 마감',
-                    closePrice: 706000,
-                    closeChange: '+4.13%',
-                    stop: 643000,
-                    entryMin: 684000,
-                    entryMax: 703000,
-                    t1: 750000,
-                    t2: 820000,
-                    stopDesc: '12.16 장중 저점(643,000원) 이탈 시 추세 훼손 리스크 관리.',
-                    entryDesc: '60일선(684,000원)·20일선(690,000원)~정규장 종가(703,000원) 지지 구간.',
-                    t1Desc: '12.16 고점(714,000원) 및 120일선(703,700원) 돌파 후 1차 목표.',
-                    t2Desc: '자사주 소각·SK하이닉스 지분가치 반영 중기 목표 (컨센서스 142.5만 원).',
-                    rrStyle: '중기 우상향 분할 매수',
-                    rrWeight: '계좌 내 20%',
-                    scenA: '시초가 714,000원(12.16 고점) 이상 갭 상승 출발 시 추격 매수를 피하고, 703,000원(120일선) 안착 여부를 먼저 확인합니다.',
-                    scenB: '20일선(690,000원)~60일선(684,000원) 부근 눌림목 진입 시 준비된 투자금의 40% → 30% → 30% 비율로 3회 분할 매수합니다.',
-                    scenC: '12.16 장중 저점인 643,000원을 종가 이탈할 경우 비중을 축소하고 하단 지지를 재확인합니다.',
-                    checklist: [
-                        '120일 이평선(703,700원) 및 직전 고점(714,000원) 안착 확인',
-                        '거래대금(12.16 4,957억 원) 수급 연속성 체크',
-                        '20일·60일선 눌림목 구간 3회 분할 매수 원칙 준수'
-                    ]
-                },
-                DOOSAN: {
-                    name: '두산',
-                    code: '000150',
-                    isHolding: false,
-                    horizonLabel: '중기 보유 (3~6개월)',
-                    tag: 'AI 가속기 소재(전자BG) · 12.16 애프터 587,000원(+1.03%) / 컨센서스 목표 1,570,000원',
-                    closeDateLabel: '12/16 애프터 마감',
-                    closePrice: 587000,
-                    closeChange: '+1.03%',
-                    stop: 542000,
-                    entryMin: 575000,
-                    entryMax: 585000,
-                    t1: 604000,
-                    t2: 650000,
-                    stopDesc: '12.16 장중 저점(542,000원) 이탈 시 중기 추세 재점검.',
-                    entryDesc: '20일선(574,950원)~60일선(585,133원) 핵심 매물대 지지 구간.',
-                    t1Desc: '12.16 고점(596,000원) 및 120일 이평선(603,558원) 돌파 1차 목표.',
-                    t2Desc: '120일선 돌파 안착 시 중기 스윙 상단 목표 (컨센서스 157만 원).',
-                    rrStyle: '순환매 대비 중기 스윙',
-                    rrWeight: '계좌 내 20%',
-                    scenA: '시초가 강세로 596,000원 및 120일선(603,558원) 돌파 시 저항 소화 과정을 확인하며 분할 대응합니다.',
-                    scenB: '20일선(574,950원)~60일선(585,133원) 구간에서 거래량이 줄며 지지를 받을 때 중기 스윙 물량을 분할 매수합니다.',
-                    scenC: '12.16 저점(542,000원) 이탈 시 손절 기준을 준수하고 추세 회복 후 재진입을 노립니다.',
-                    checklist: [
-                        '120일 이평선(603,558원) 돌파 및 안착 여부 확인',
-                        '20일선(574,950원) 지지선 방어 체크',
-                        '575,000~585,000원 분할 매수 단가 준수'
-                    ]
-                },
-                CELL: {
-                    name: '셀트리온',
-                    code: '068270',
-                    isHolding: false,
-                    horizonLabel: '중기 보유 (3~6개월)',
-                    tag: '실적 턴어라운드 & 방어주 · 12.16 애프터 212,000원(-1.40%) / 컨센서스 목표 297,500원',
-                    closeDateLabel: '12/16 애프터 마감',
-                    closePrice: 212000,
-                    closeChange: '-1.40%',
-                    stop: 206000,
-                    entryMin: 210000,
-                    entryMax: 213000,
-                    t1: 219000,
-                    t2: 230000,
-                    stopDesc: '12.16 장중 저점(206,000원) 이탈 시 방어선 이탈로 비중 축소.',
-                    entryDesc: '5일선(212,300원)·20일선(212,875원) 밀집 구간 저점 분할 매수.',
-                    t1Desc: '60일선(216,820원) 및 120일선(218,706원) 돌파 1차 반등 목표.',
-                    t2Desc: '12.14 고점권(226,500원) 돌파 및 컨센서스(297,500원) 방향 중기 목표.',
-                    rrStyle: '방어주 · 이평선 수렴 반등',
-                    rrWeight: '계좌 내 15~20%',
-                    scenA: '60일선(216,820원)과 120일선(218,706원) 돌파 시도 시 매물 소화 여부를 확인하며 중기 보유를 이어갑니다.',
-                    scenB: '210,000~213,000원 구간에서 20일선 지지를 다질 때 3회 분할 매집해 평균 단가를 낮춥니다.',
-                    scenC: '12.16 장중 저점(206,000원)을 종가 기준으로 하회할 경우 방어선 이탈로 보고 리스크를 관리합니다.',
-                    checklist: [
-                        '20일선(212,875원) 안착 및 60일·120일선(21.6~21.8만 원) 돌파 확인',
-                        '12.16 저점(206,000원) 지지력 점검',
-                        '계좌 내 공격주(전력·반도체) 대비 방어 비중 밸런스 유지'
-                    ]
-                },
-                TCC: {
-                    name: 'TCC스틸',
-                    code: '002710',
-                    isHolding: false,
-                    horizonLabel: '단기 모멘텀 · 4680 소재',
-                    tag: '2차전지 원통형 캔(니켈도금강판) · 애프터마켓 +16.22% 수급 돌파',
-                    closeDateLabel: '12/16 애프터 마감',
-                    closePrice: 11750,
-                    closeChange: '+16.22%',
-                    stop: 10000,
-                    entryMin: 10280,
-                    entryMax: 11200,
-                    t1: 12855,
-                    t2: 14500,
-                    stopDesc: '정규장 종가(10,280원) 및 심리적 지지선 10,000원 이탈 시 손절.',
-                    entryDesc: '애프터마켓 급등 후 시초가 차익 매물 소화 시 눌림목 구간.',
-                    t1Desc: '리포트 Base 적정주가(PBR 1.5배 × BPS 8,570원) 1차 목표.',
-                    t2Desc: '20·60·120일 이평선 안착 및 4680 수급 확산 시 2차 슈팅 목표.',
-                    rrStyle: '급등 돌파 후 눌림목 스윙',
-                    rrWeight: '계좌 내 10~15%',
-                    scenA: '다음 거래일 시초가가 11,870원 이상 갭 상승 출발 시 추격 매수를 자제하고 12,855원 부근 분할 익절 관점으로 대응합니다.',
-                    scenB: '단기 급등 피로감으로 10,280~11,200원 구간까지 눌린 뒤 5일선(10,032원) 위에서 지지를 확인하면 분할 진입합니다.',
-                    scenC: '거래대금이 급감하며 정규장 종가 10,280원 및 라운드 피겨 10,000원을 이탈하면 시나리오 무효화로 즉시 손절합니다.',
-                    checklist: [
-                        '시초가 이후 11,870원 돌파 시 거래대금 유지 여부 확인',
-                        '조정 시 정규장 종가 10,280원 및 10,000원 방어 체크',
-                        '4680 원통형 배터리 양산 및 수주 공시 모니터링'
-                    ]
-                },
-                TLB: {
-                    name: '티엘비',
-                    code: '356860',
-                    isHolding: false,
-                    horizonLabel: '단기 · 스윙 (반도체 PCB)',
-                    tag: '서버용 DDR5 · CXL 메모리 모듈 PCB · 12.16 애프터 45,000원(+11.11%) / 컨센서스 62,091원',
-                    closeDateLabel: '12/16 애프터 마감',
-                    closePrice: 45000,
-                    closeChange: '+11.11%',
-                    stop: 40500,
-                    entryMin: 42000,
-                    entryMax: 43500,
-                    t1: 47500,
-                    t2: 51000,
-                    stopDesc: '12.15 종가(40,500원) 및 60일 이평선(41,189원) 이탈 시 리스크 관리.',
-                    entryDesc: '120일선(42,013원) ~ 20일선(43,302원) 및 매물대 지지 눌림목 구간.',
-                    t1Desc: '직전 박스권 상단(47,500원) 돌파 1차 분할 익절 구간.',
-                    t2Desc: '5만 원 라운드 피겨 돌파 및 컨센서스(62,091원) 방향 2차 목표.',
-                    rrStyle: '반도체 소부장 강세 돌파 스윙',
-                    rrWeight: '계좌 내 15%',
-                    scenA: '시초가 강세로 통합 고점(45,200원) 돌파 시 추격 매수를 자제하고 47,500원 부근에서 1차 분할 익절합니다.',
-                    scenB: '단기 급등(+11.11%)에 따른 오전 차익 매물로 20일선(43,302원)~120일선(42,013원) 구간까지 눌린 뒤 지지받으면 분할 진입합니다.',
-                    scenC: '12.15 기준가인 40,500원을 종가 기준으로 하회할 경우 추세 무효화로 즉시 청산합니다.',
-                    checklist: [
-                        '12.16 통합 고점(45,200원) 돌파 시 거래대금(12.16 880억 원) 유지 확인',
-                        '조정 시 20일선(43,302원)·120일선(42,013원) 지지력 체크',
-                        '기준가 40,500원 이탈 시 기계적 손절 원칙 준수'
-                    ]
-                },
-                ENKI: {
-                    name: '엔키화이트햇',
-                    code: '0091L0',
-                    isHolding: false,
-                    horizonLabel: '테마/신규상장주 · 오펜시브 시큐리티',
-                    tag: '사이버보안(OFFen PT·ASM) · 12.17 종가 81,500원 (공모가 16,500원 / 52주 최고 89,000원)',
-                    closeDateLabel: '12/17 종가 기준',
-                    closePrice: 81500,
-                    closeChange: '12/18 장중 77k~87k',
-                    stop: 55100,
-                    entryMin: 68000,
-                    entryMax: 72000,
-                    t1: 89000,
-                    t2: 105000,
-                    stopDesc: '약세 시나리오(55,000원) 및 상장 첫날 종가(55,100원) 이탈 시 멀티플 회귀 경고.',
-                    entryDesc: '기본 시나리오(75,000원) 하단인 68,000~72,000원 지지선 및 수급 안정화 구간.',
-                    t1Desc: '상장 이후 52주 최고가(89,000원) 전고점 돌파 및 안착 테스트 1차 목표.',
-                    t2Desc: '강세 시나리오(4Q 호실적 + OFFen ASM SaaS 가속) 10만 원 라운드피겨 돌파 목표.',
-                    rrStyle: '신규상장주 변동성 스윙',
-                    rrWeight: '계좌 내 10% 이하',
-                    scenA: '[강세 25% · 목표 105,000원] 4Q 공공·금융 대형 수주 및 구독형 OFFen ASM 매출 확대 확인 시 전고점(89,000원) 안착 후 10만 원 부근 분할 익절합니다.',
-                    scenB: '[기본 50% · 목표 75,000원] 상장 초기 수급 쏠림 진정 및 2027.01.11(1개월 확약)·03.11(3개월 보호예수 7.4%) 소화 과정 진입 시 68,000~72,000원 지지 확인 후 분할 접근합니다.',
-                    scenC: '[약세 25% · 목표 55,000원] 동종 보안주(안랩·지니언스 PER 25~30배) 대비 고평가(26E PER ~210배) 부담 및 오버행 출회로 상장 첫날 종가(55,100원) 이탈 시 보수적으로 청산·관망합니다.',
-                    checklist: [
-                        '2025년 매출 141.8억(OPM 24.5%) · 26.3Q 누적 115억(+95.6%) 실적 성장 지속 여부 확인',
-                        '2027-01-11(1개월 확약 해제) 및 2027-03-11(3개월 보호예수 해제, 유통비율 52.2%) 일정 체크',
-                        '단기 급등 추격 자제 및 68,000~72,000원 지지선 확인 후 분할 진입 준수'
-                    ]
+                    tag: 'data/LS.js 등 외부 데이터 파일이 같은 폴더의 data/ 경로에 있는지 확인해 주세요.',
+                    closeDateLabel: '기준가',
+                    closePrice: 10000,
+                    closeChange: '0.00%',
+                    stop: 9000,
+                    entryMin: 9500,
+                    entryMax: 9800,
+                    t1: 11000,
+                    t2: 12000,
+                    stopDesc: '방어 기준선 이탈 시 리스크 관리.',
+                    entryDesc: '지지 구간 분할 접근.',
+                    t1Desc: '1차 목표가 분할 익절.',
+                    t2Desc: '2차 목표가 잔량 청산.',
+                    rrStyle: '기본 스윙',
+                    rrWeight: '계좌 내 10%',
+                    scenA: '목표가 도달 시 분할 익절합니다.',
+                    scenB: '지지선 확인 후 분할 매수합니다.',
+                    scenC: '방어선 이탈 시 손절 원칙을 준수합니다.',
+                    checklist: ['data/ 폴더 내 JS 파일 경로 확인']
                 }
             };
 
-            // 앱 상태 객체
+            const DEFAULT_STOCKS = (window.STOCK_DB && Object.keys(window.STOCK_DB).length > 0)
+                ? window.STOCK_DB
+                : FALLBACK_STOCK;
+
             let appState = {
-                currentStockKey: 'LS',
+                currentStockKey: Object.keys(DEFAULT_STOCKS)[0],
                 stocks: JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
-                userInputs: {
-                    LS: { avgPrice: 138000, shares: 30, investAmount: 5000000, entryBasis: 'entry', checks: {} },
-                    GAON: { avgPrice: 229500, shares: 15, investAmount: 5000000, entryBasis: 'entry', checks: {} },
-                    SKSQ: { avgPrice: 685000, shares: 5, investAmount: 5000000, entryBasis: 'entry', checks: {} },
-                    DOOSAN: { avgPrice: 575000, shares: 10, investAmount: 5000000, entryBasis: 'entry', checks: {} },
-                    CELL: { avgPrice: 211000, shares: 20, investAmount: 5000000, entryBasis: 'entry', checks: {} },
-                    TCC: { avgPrice: 10800, shares: 300, investAmount: 3000000, entryBasis: 'entry', checks: {} },
-                    TLB: { avgPrice: 42500, shares: 100, investAmount: 5000000, entryBasis: 'entry', checks: {} },
-                    ENKI: { avgPrice: 70000, shares: 50, investAmount: 3000000, entryBasis: 'entry', checks: {} }
-                }
+                userInputs: {}
             };
 
             function formatNum(num) {
@@ -978,120 +638,79 @@
                 if (!el) return;
                 el.textContent = msg;
                 el.classList.remove('hidden');
-                setTimeout(function() {
-                    el.classList.add('hidden');
-                }, 2800);
+                setTimeout(function() { el.classList.add('hidden'); }, 2800);
             }
 
-            // 로컬 스토리지 저장/로드
             function saveState() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                } catch (e) {}
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
             }
 
             function loadState() {
                 try {
-                    // URL 파라미터 우선 확인
                     const params = new URLSearchParams(window.location.search);
                     const shared = params.get('s');
                     if (shared) {
                         const decoded = JSON.parse(decodeURIComponent(escape(atob(shared))));
-                        if (decoded && decoded.stocks && decoded.userInputs) {
+                        if (decoded && decoded.stocks && Object.keys(decoded.stocks).length > 0) {
                             appState = decoded;
                             saveState();
                             return;
                         }
                     }
-
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (raw) {
                         const parsed = JSON.parse(raw);
-                        if (parsed && parsed.stocks) {
-                            appState.stocks = Object.assign({}, DEFAULT_STOCKS, parsed.stocks);
-                            appState.stocks.LS = Object.assign({}, DEFAULT_STOCKS.LS);
-                            appState.stocks.TLB = Object.assign({}, DEFAULT_STOCKS.TLB);
-                            appState.stocks.ENKI = Object.assign({}, DEFAULT_STOCKS.ENKI);
-                            appState.userInputs = Object.assign({}, appState.userInputs, parsed.userInputs || {});
+                        if (parsed && parsed.stocks && Object.keys(parsed.stocks).length > 0) {
+                            const merged = Object.assign({}, parsed.stocks, window.STOCK_DB || {});
+                            if (Object.keys(merged).length > 1 && merged.SAMPLE) {
+                                delete merged.SAMPLE;
+                            }
+                            appState.stocks = merged;
+                            appState.userInputs = parsed.userInputs || {};
                             if (parsed.currentStockKey && appState.stocks[parsed.currentStockKey]) {
                                 appState.currentStockKey = parsed.currentStockKey;
+                            } else {
+                                appState.currentStockKey = Object.keys(appState.stocks)[0];
                             }
                         }
                     }
                 } catch (e) {}
             }
 
-            // 4분할 서브 탭 전환
             function switchSubTab(mode) {
-                const views = {
-                    summary: document.getElementById('subview-summary'),
-                    sim: document.getElementById('subview-sim'),
-                    guide: document.getElementById('subview-guide'),
-                    report: document.getElementById('subview-report')
-                };
-
-                Object.keys(views).forEach(function(key) {
-                    if (views[key]) {
-                        if (key === mode) {
-                            views[key].classList.remove('hidden');
-                        } else {
-                            views[key].classList.add('hidden');
-                        }
-                    }
+                ['summary', 'sim', 'guide', 'report'].forEach(function(key) {
+                    const el = document.getElementById('subview-' + key);
+                    if (el) el.classList.toggle('hidden', key !== mode);
                 });
-
                 document.querySelectorAll('.subtab-btn').forEach(function(btn) {
-                    const target = btn.getAttribute('data-subtab');
-                    if (target === mode) {
-                        btn.className = 'subtab-btn py-2 px-2.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow transition';
-                    } else {
-                        btn.className = 'subtab-btn py-2 px-2.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition';
-                    }
+                    const active = btn.getAttribute('data-subtab') === mode;
+                    btn.className = active
+                        ? 'subtab-btn py-2 px-2.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow transition'
+                        : 'subtab-btn py-2 px-2.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition';
                 });
             }
 
-            // TCC스틸 내부 3분할 필 전환
             function switchTccReportPill(pill) {
-                const panels = {
-                    tech: document.getElementById('tcc-view-tech'),
-                    val: document.getElementById('tcc-view-val'),
-                    peer: document.getElementById('tcc-view-peer')
-                };
-
-                Object.keys(panels).forEach(function(key) {
-                    if (panels[key]) {
-                        if (key === pill) {
-                            panels[key].classList.remove('hidden');
-                        } else {
-                            panels[key].classList.add('hidden');
-                        }
-                    }
+                ['tech', 'val', 'peer'].forEach(function(key) {
+                    const el = document.getElementById('tcc-view-' + key);
+                    if (el) el.classList.toggle('hidden', key !== pill);
                 });
-
                 document.querySelectorAll('.tcc-pill-btn').forEach(function(btn) {
-                    const target = btn.getAttribute('data-tccpill');
-                    if (target === pill) {
-                        btn.className = 'tcc-pill-btn py-2 px-2 rounded-lg text-xs font-bold bg-emerald-600 text-white transition';
-                    } else {
-                        btn.className = 'tcc-pill-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition';
-                    }
+                    const active = btn.getAttribute('data-tccpill') === pill;
+                    btn.className = active
+                        ? 'tcc-pill-btn py-2 px-2 rounded-lg text-xs font-bold bg-emerald-600 text-white transition'
+                        : 'tcc-pill-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition';
                 });
-
-                if (pill === 'val') {
-                    calcTccValuation();
-                }
+                if (pill === 'val') calcTccValuation();
             }
 
-            // TCC스틸 PBR · 가동률 계산기
             function calcTccValuation() {
                 const pbrEl = document.getElementById('tcc-input-pbr');
                 const utilEl = document.getElementById('tcc-input-util');
                 if (!pbrEl || !utilEl) return;
-
                 const pbr = parseFloat(pbrEl.value) || 1.5;
                 const util = parseFloat(utilEl.value) || 72;
-                const bps = 8570;
-                const target = Math.round(pbr * bps);
+                const target = Math.round(pbr * 8570);
                 const diffAfter = ((target - 11750) / 11750) * 100;
                 const diffReg = ((target - 10280) / 10280) * 100;
                 const estOp = Math.round((util - 70) * 4);
@@ -1099,23 +718,14 @@
                 document.getElementById('tcc-val-pbr').textContent = pbr.toFixed(2) + '배';
                 document.getElementById('tcc-val-util').textContent = util + '%';
                 document.getElementById('tcc-out-target').textContent = formatNum(target) + '원';
-
-                const upEl = document.getElementById('tcc-out-upside');
-                upEl.textContent = (diffAfter >= 0 ? '+' : '') + diffAfter.toFixed(2) + '%';
-                upEl.className = 'text-lg sm:text-xl font-black mt-1 ' + (diffAfter >= 0 ? 'text-emerald-400' : 'text-rose-400');
-
-                const upRegEl = document.getElementById('tcc-out-upside-reg');
-                upRegEl.textContent = (diffReg >= 0 ? '+' : '') + diffReg.toFixed(2) + '%';
-
-                const opEl = document.getElementById('tcc-out-op');
-                opEl.textContent = (estOp >= 0 ? '+' : '') + estOp + '억 원';
-                opEl.className = 'text-lg sm:text-xl font-black mt-1 ' + (estOp >= 0 ? 'text-emerald-400' : 'text-rose-400');
+                document.getElementById('tcc-out-upside').textContent = (diffAfter >= 0 ? '+' : '') + diffAfter.toFixed(2) + '%';
+                document.getElementById('tcc-out-upside-reg').textContent = (diffReg >= 0 ? '+' : '') + diffReg.toFixed(2) + '%';
+                document.getElementById('tcc-out-op').textContent = (estOp >= 0 ? '+' : '') + estOp + '억 원';
             }
-            // 종목 선택 UI(콤보 박스 + 카운터) 렌더링
+
             function renderStockTabs() {
                 const selector = document.getElementById('stock-selector');
                 if (!selector) return;
-
                 const keys = Object.keys(appState.stocks);
                 selector.innerHTML = '';
 
@@ -1125,9 +735,7 @@
                     opt.value = key;
                     const codeTag = st.code ? ' (' + st.code + ')' : '';
                     opt.textContent = (idx + 1) + '. ' + st.name + codeTag + ' · ' + st.horizonLabel;
-                    if (key === appState.currentStockKey) {
-                        opt.selected = true;
-                    }
+                    if (key === appState.currentStockKey) opt.selected = true;
                     selector.appendChild(opt);
                 });
 
@@ -1138,20 +746,19 @@
                 }
             }
 
-            // 손익 시뮬레이션 계산
             function calculateSimulation() {
                 const key = appState.currentStockKey;
                 const data = appState.stocks[key];
                 if (!data) return;
 
                 if (!appState.userInputs[key]) {
-                    appState.userInputs[key] = {
+                    appState.userInputs[key] = Object.assign({
                         avgPrice: data.closePrice,
                         shares: 10,
                         investAmount: 5000000,
                         entryBasis: 'entry',
                         checks: {}
-                    };
+                    }, data.defaultUserInput || {});
                 }
 
                 const uInput = appState.userInputs[key];
@@ -1169,26 +776,19 @@
                     const basis = basisRadio ? basisRadio.value : 'entry';
                     uInput.investAmount = amount;
                     uInput.entryBasis = basis;
-
-                    basePrice = basis === 'entry'
-                        ? Math.round((data.entryMin + data.entryMax) / 2)
-                        : data.closePrice;
+                    basePrice = basis === 'entry' ? Math.round((data.entryMin + data.entryMax) / 2) : data.closePrice;
                     shares = basePrice > 0 ? Math.floor(amount / basePrice) : 0;
                 }
 
                 saveState();
 
                 const totalCost = basePrice * shares;
-                const currentEval = data.closePrice * shares;
-                const currentDiff = currentEval - totalCost;
+                const currentDiff = (data.closePrice * shares) - totalCost;
                 const currentPct = totalCost > 0 ? (currentDiff / totalCost) * 100 : 0;
-
                 const stopDiff = (data.stop - basePrice) * shares;
                 const stopPct = basePrice > 0 ? ((data.stop - basePrice) / basePrice) * 100 : 0;
-
                 const t1Diff = (data.t1 - basePrice) * shares;
                 const t1Pct = basePrice > 0 ? ((data.t1 - basePrice) / basePrice) * 100 : 0;
-
                 const t2Diff = (data.t2 - basePrice) * shares;
                 const t2Pct = basePrice > 0 ? ((data.t2 - basePrice) / basePrice) * 100 : 0;
 
@@ -1203,77 +803,52 @@
                     document.getElementById('sim-summary-right').className = 'font-bold text-blue-400';
                 }
 
-                const stopEl = document.getElementById('sim-stop-loss');
-                stopEl.textContent = (stopDiff >= 0 ? '+' : '') + formatNum(stopDiff) + '원';
-                stopEl.className = 'text-base sm:text-lg font-black mt-0.5 break-all ' + (stopDiff >= 0 ? 'text-emerald-400' : 'text-rose-400');
+                document.getElementById('sim-stop-loss').textContent = (stopDiff >= 0 ? '+' : '') + formatNum(stopDiff) + '원';
                 document.getElementById('sim-stop-pct').textContent = (stopPct >= 0 ? '+' : '') + stopPct.toFixed(2) + '%';
-
                 document.getElementById('sim-t1-profit').textContent = (t1Diff >= 0 ? '+' : '') + formatNum(t1Diff) + '원';
                 document.getElementById('sim-t1-pct').textContent = (t1Pct >= 0 ? '+' : '') + t1Pct.toFixed(2) + '%';
-
                 document.getElementById('sim-t2-profit').textContent = (t2Diff >= 0 ? '+' : '') + formatNum(t2Diff) + '원';
                 document.getElementById('sim-t2-pct').textContent = (t2Pct >= 0 ? '+' : '') + t2Pct.toFixed(2) + '%';
 
-                // 분할 매매 실행 플랜
                 const planEl = document.getElementById('execution-plan');
                 const halfShares = Math.ceil(shares * 0.5);
                 const restShares = Math.max(0, shares - halfShares);
 
                 if (data.isHolding) {
                     planEl.innerHTML =
-                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2 border-b border-slate-800/80">' +
-                            '<span class="text-slate-400">1차 익절 (' + formatNum(data.t1) + '원):</span>' +
-                            '<span class="font-bold text-emerald-400">' + halfShares + '주 (50%) 분할 매도</span>' +
-                        '</li>' +
-                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2 border-b border-slate-800/80">' +
-                            '<span class="text-slate-400">2차 익절 (' + formatNum(data.t2) + '원):</span>' +
-                            '<span class="font-bold text-blue-400">' + restShares + '주 잔량 최종 청산</span>' +
-                        '</li>' +
-                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2">' +
-                            '<span class="text-slate-400">방어 이탈 (' + formatNum(data.stop) + '원):</span>' +
-                            '<span class="font-bold text-rose-400">보유 ' + shares + '주 전량 리스크 정리</span>' +
-                        '</li>';
+                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2 border-b border-slate-800/80"><span class="text-slate-400">1차 익절 (' + formatNum(data.t1) + '원):</span><span class="font-bold text-emerald-400">' + halfShares + '주 (50%) 분할 매도</span></li>' +
+                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2 border-b border-slate-800/80"><span class="text-slate-400">2차 익절 (' + formatNum(data.t2) + '원):</span><span class="font-bold text-blue-400">' + restShares + '주 잔량 최종 청산</span></li>' +
+                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2"><span class="text-slate-400">방어 이탈 (' + formatNum(data.stop) + '원):</span><span class="font-bold text-rose-400">보유 ' + shares + '주 전량 리스크 정리</span></li>';
                 } else {
                     const s1 = Math.ceil(shares * 0.4);
                     const s2 = Math.ceil(shares * 0.3);
                     const s3 = Math.max(0, shares - s1 - s2);
                     planEl.innerHTML =
-                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2 border-b border-slate-800/80">' +
-                            '<span class="text-slate-400">1차 진입 (' + formatNum(data.entryMax) + '원 부근):</span>' +
-                            '<span class="font-bold text-white">' + s1 + '주 (40%) 선발대 매수</span>' +
-                        '</li>' +
-                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2 border-b border-slate-800/80">' +
-                            '<span class="text-slate-400">2차 진입 (' + formatNum(Math.round((data.entryMin + data.entryMax) / 2)) + '원):</span>' +
-                            '<span class="font-bold text-white">' + s2 + '주 (30%) 지지 확인 매수</span>' +
-                        '</li>' +
-                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2">' +
-                            '<span class="text-slate-400">3차 진입 (' + formatNum(data.entryMin) + '원):</span>' +
-                            '<span class="font-bold text-amber-300">' + s3 + '주 (30%) 하단 방어 매수</span>' +
-                        '</li>';
+                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2 border-b border-slate-800/80"><span class="text-slate-400">1차 진입 (' + formatNum(data.entryMax) + '원 부근):</span><span class="font-bold text-white">' + s1 + '주 (40%) 선발대 매수</span></li>' +
+                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2 border-b border-slate-800/80"><span class="text-slate-400">2차 진입 (' + formatNum(Math.round((data.entryMin + data.entryMax) / 2)) + '원):</span><span class="font-bold text-white">' + s2 + '주 (30%) 지지 확인 매수</span></li>' +
+                        '<li class="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2"><span class="text-slate-400">3차 진입 (' + formatNum(data.entryMin) + '원):</span><span class="font-bold text-amber-300">' + s3 + '주 (30%) 하단 방어 매수</span></li>';
                 }
             }
 
-            // 종목 선택 및 전체 바인딩
             function selectStock(key) {
-                if (!appState.stocks[key]) {
-                    key = Object.keys(appState.stocks)[0];
-                }
+                if (!appState.stocks[key]) key = Object.keys(appState.stocks)[0];
                 appState.currentStockKey = key;
                 saveState();
-
                 renderStockTabs();
                 switchSubTab('summary');
 
                 const data = appState.stocks[key];
-                const uInput = appState.userInputs[key] || {
-                    avgPrice: data.closePrice,
-                    shares: 10,
-                    investAmount: 5000000,
-                    entryBasis: 'entry',
-                    checks: {}
-                };
+                if (!appState.userInputs[key]) {
+                    appState.userInputs[key] = Object.assign({
+                        avgPrice: data.closePrice,
+                        shares: 10,
+                        investAmount: 5000000,
+                        entryBasis: 'entry',
+                        checks: {}
+                    }, data.defaultUserInput || {});
+                }
+                const uInput = appState.userInputs[key];
 
-                // 상단 헤더 바인딩
                 document.getElementById('stock-name').textContent = data.name;
                 document.getElementById('stock-code').textContent = data.code || 'CUSTOM';
                 document.getElementById('stock-tag').textContent = data.tag;
@@ -1282,24 +857,19 @@
                 document.getElementById('close-change').textContent = data.closeChange || '-';
                 document.getElementById('stock-horizon-badge').textContent = data.horizonLabel;
 
-                // 게이지 하단 가격표
                 document.getElementById('range-stop').textContent = formatNum(data.stop);
                 document.getElementById('range-entry').textContent = Math.round(data.entryMin / 1000) + 'k~' + Math.round(data.entryMax / 1000) + 'k';
                 document.getElementById('range-t1').textContent = formatNum(data.t1);
                 document.getElementById('range-t2').textContent = formatNum(data.t2);
 
-                // 손익비 계산
                 const riskPct = Math.abs(((data.stop - data.closePrice) / data.closePrice) * 100);
                 const rewardPct = Math.max(1, ((data.t1 - data.closePrice) / data.closePrice) * 100);
-                const rr = riskPct > 0 ? (rewardPct / riskPct).toFixed(2) : '2.00';
-                document.getElementById('rr-ratio').textContent = '1 : ' + rr;
+                document.getElementById('rr-ratio').textContent = '1 : ' + (riskPct > 0 ? (rewardPct / riskPct).toFixed(2) : '2.00');
                 document.getElementById('rr-style').textContent = data.rrStyle || '추세 스윙';
                 document.getElementById('rr-weight').textContent = data.rrWeight || '계좌 내 15%';
 
-                // 4대 가격 상세 카드
                 const stopPct = (((data.stop - data.closePrice) / data.closePrice) * 100).toFixed(1);
-                const entryMid = (data.entryMin + data.entryMax) / 2;
-                const entryPct = (((entryMid - data.closePrice) / data.closePrice) * 100).toFixed(1);
+                const entryPct = ((((data.entryMin + data.entryMax) / 2 - data.closePrice) / data.closePrice) * 100).toFixed(1);
                 const t1Pct = (((data.t1 - data.closePrice) / data.closePrice) * 100).toFixed(1);
                 const t2Pct = (((data.t2 - data.closePrice) / data.closePrice) * 100).toFixed(1);
 
@@ -1319,37 +889,31 @@
                 document.getElementById('card-t2-pct').textContent = '+' + t2Pct + '%';
                 document.getElementById('card-t2-desc').textContent = data.t2Desc;
 
-                // 시뮬레이터 입력 폼 전환
                 const holdBox = document.getElementById('holding-inputs');
                 const newBox = document.getElementById('new-entry-inputs');
                 if (data.isHolding) {
                     holdBox.classList.remove('hidden');
                     newBox.classList.add('hidden');
-                    document.getElementById('sim-header-title').innerHTML = '<span>💰</span> 보유 포지션 수익 &amp; 방어선 계산기';
                     document.getElementById('my-avg-price').value = uInput.avgPrice || data.closePrice;
                     document.getElementById('my-shares').value = uInput.shares || 10;
                 } else {
                     holdBox.classList.add('hidden');
                     newBox.classList.remove('hidden');
-                    document.getElementById('sim-header-title').innerHTML = '<span>💰</span> 신규 진입 예상 손익 시뮬레이터';
                     document.getElementById('invest-amount').value = uInput.investAmount || 5000000;
                 }
 
-                // 장중 대응 가이드 바인딩
                 document.getElementById('scen-a-text').textContent = data.scenA;
                 document.getElementById('scen-b-text').textContent = data.scenB;
                 document.getElementById('scen-c-text').textContent = data.scenC;
 
-                // 체크리스트 렌더링
                 const checkContainer = document.getElementById('checklist-container');
                 checkContainer.innerHTML = '';
                 (data.checklist || []).forEach(function(itemText, idx) {
-                    const checked = !!(uInput.checks && uInput.checks[idx]);
                     const label = document.createElement('label');
                     label.className = 'flex items-start gap-2.5 cursor-pointer text-xs text-slate-300 leading-relaxed';
                     const cb = document.createElement('input');
                     cb.type = 'checkbox';
-                    cb.checked = checked;
+                    cb.checked = !!(uInput.checks && uInput.checks[idx]);
                     cb.className = 'mt-0.5 w-4 h-4 rounded accent-blue-500 shrink-0';
                     cb.addEventListener('change', function() {
                         if (!appState.userInputs[key].checks) appState.userInputs[key].checks = {};
@@ -1363,7 +927,6 @@
                     checkContainer.appendChild(label);
                 });
 
-                // 기업 심층 리포트 분기 (TCC스틸 vs 기타 종목)
                 const tccReportEl = document.getElementById('tcc-full-report');
                 const genReportEl = document.getElementById('generic-report-card');
                 if (key === 'TCC') {
@@ -1383,23 +946,13 @@
                 calculateSimulation();
             }
 
-            // 이벤트 바인딩 초기화
             function initEvents() {
-                // 서브 탭 버튼
                 document.querySelectorAll('.subtab-btn').forEach(function(btn) {
-                    btn.addEventListener('click', function() {
-                        switchSubTab(btn.getAttribute('data-subtab'));
-                    });
+                    btn.addEventListener('click', function() { switchSubTab(btn.getAttribute('data-subtab')); });
                 });
-
-                // TCC 내부 필 버튼
                 document.querySelectorAll('.tcc-pill-btn').forEach(function(btn) {
-                    btn.addEventListener('click', function() {
-                        switchTccReportPill(btn.getAttribute('data-tccpill'));
-                    });
+                    btn.addEventListener('click', function() { switchTccReportPill(btn.getAttribute('data-tccpill')); });
                 });
-
-                // TCC 프리셋 & 슬라이더
                 document.querySelectorAll('.tcc-preset-btn').forEach(function(btn) {
                     btn.addEventListener('click', function() {
                         document.getElementById('tcc-input-pbr').value = btn.getAttribute('data-pbr');
@@ -1407,12 +960,10 @@
                         calcTccValuation();
                     });
                 });
-                const tccPbrInput = document.getElementById('tcc-input-pbr');
-                const tccUtilInput = document.getElementById('tcc-input-util');
-                if (tccPbrInput) tccPbrInput.addEventListener('input', calcTccValuation);
-                if (tccUtilInput) tccUtilInput.addEventListener('input', calcTccValuation);
-
-                // 시뮬레이터 입력 이벤트
+                ['tcc-input-pbr', 'tcc-input-util'].forEach(function(id) {
+                    const el = document.getElementById(id);
+                    if (el) el.addEventListener('input', calcTccValuation);
+                });
                 ['my-avg-price', 'my-shares', 'invest-amount'].forEach(function(id) {
                     const el = document.getElementById(id);
                     if (el) el.addEventListener('input', calculateSimulation);
@@ -1421,47 +972,29 @@
                     r.addEventListener('change', calculateSimulation);
                 });
 
-                // 종목 콤보 박스 및 이전/다음 종목 버튼 이벤트
-                const stockSelector = document.getElementById('stock-selector');
-                if (stockSelector) {
-                    stockSelector.addEventListener('change', function() {
-                        selectStock(this.value);
-                    });
-                }
-
+                document.getElementById('stock-selector').addEventListener('change', function() {
+                    selectStock(this.value);
+                });
                 document.getElementById('btn-prev-stock').addEventListener('click', function() {
                     const keys = Object.keys(appState.stocks);
-                    if (keys.length <= 1) return;
                     const curIdx = keys.indexOf(appState.currentStockKey);
-                    const prevIdx = (curIdx - 1 + keys.length) % keys.length;
-                    selectStock(keys[prevIdx]);
+                    selectStock(keys[(curIdx - 1 + keys.length) % keys.length]);
                 });
-
                 document.getElementById('btn-next-stock').addEventListener('click', function() {
                     const keys = Object.keys(appState.stocks);
-                    if (keys.length <= 1) return;
                     const curIdx = keys.indexOf(appState.currentStockKey);
-                    const nextIdx = (curIdx + 1) % keys.length;
-                    selectStock(keys[nextIdx]);
+                    selectStock(keys[(curIdx + 1) % keys.length]);
                 });
 
-                // 종목 추가 모달
                 const modal = document.getElementById('add-stock-modal');
-                document.getElementById('btn-open-modal').addEventListener('click', function() {
-                    modal.classList.remove('hidden');
-                });
-                document.getElementById('btn-close-modal').addEventListener('click', function() {
-                    modal.classList.add('hidden');
-                });
-                document.getElementById('btn-cancel-modal').addEventListener('click', function() {
-                    modal.classList.add('hidden');
-                });
+                document.getElementById('btn-open-modal').addEventListener('click', function() { modal.classList.remove('hidden'); });
+                document.getElementById('btn-close-modal').addEventListener('click', function() { modal.classList.add('hidden'); });
+                document.getElementById('btn-cancel-modal').addEventListener('click', function() { modal.classList.add('hidden'); });
 
                 document.getElementById('add-stock-form').addEventListener('submit', function(e) {
                     e.preventDefault();
                     const name = document.getElementById('new-name').value.trim();
                     const code = document.getElementById('new-code').value.trim() || 'CUSTOM';
-                    const isHolding = false;
                     const horizon = document.getElementById('new-horizon').value;
                     const tag = document.getElementById('new-tag').value.trim() || '사용자 등록 매매 시나리오';
                     const closePrice = parseFloat(document.getElementById('new-close').value) || 10000;
@@ -1473,146 +1006,90 @@
 
                     const newKey = 'CUSTOM_' + Date.now();
                     appState.stocks[newKey] = {
-                        name: name,
-                        code: code,
-                        isHolding: isHolding,
-                        horizonLabel: horizon,
-                        tag: tag,
-                        closeDateLabel: '사용자 기준가',
-                        closePrice: closePrice,
-                        closeChange: '신규 등록',
-                        stop: stop,
-                        entryMin: entryMin,
-                        entryMax: entryMax,
-                        t1: t1,
-                        t2: t2,
+                        name: name, code: code, isHolding: false, horizonLabel: horizon, tag: tag,
+                        closeDateLabel: '사용자 기준가', closePrice: closePrice, closeChange: '신규 등록',
+                        stop: stop, entryMin: entryMin, entryMax: entryMax, t1: t1, t2: t2,
                         stopDesc: '설정한 방어 기준선 이탈 시 리스크 관리.',
                         entryDesc: '설정한 지지/분할 매수 구간.',
                         t1Desc: '1차 목표가 도달 시 절반 분할 익절.',
                         t2Desc: '2차 목표가 도달 시 잔량 최종 익절.',
-                        rrStyle: horizon,
-                        rrWeight: '계좌 내 15%',
+                        rrStyle: horizon, rrWeight: '계좌 내 15%',
                         scenA: '시초가 갭 상승 출발 시 추격 매수를 자제하고 1차 목표가 부근 분할 익절을 우선합니다.',
                         scenB: '지지 구간(' + formatNum(entryMin) + '~' + formatNum(entryMax) + '원) 안착 확인 시 계획된 수량을 분할 집행합니다.',
                         scenC: '방어선(' + formatNum(stop) + '원) 종가 이탈 시 미련 없이 정리해 손실을 제한합니다.',
-                        checklist: [
-                            '장 초반 수급 및 거래대금 유입 확인',
-                            '1차 목표가(' + formatNum(t1) + '원) 분할 익절 준수',
-                            '방어선(' + formatNum(stop) + '원) 이탈 시 손절 원칙 준수'
-                        ]
+                        checklist: ['장 초반 수급 및 거래대금 유입 확인', '1차 목표가(' + formatNum(t1) + '원) 분할 익절 준수', '방어선(' + formatNum(stop) + '원) 이탈 시 손절 원칙 준수']
                     };
-
                     modal.classList.add('hidden');
                     document.getElementById('add-stock-form').reset();
                     selectStock(newKey);
                     showToast('✅ "' + name + '" 시나리오가 추가되었습니다.');
                 });
 
-                // 종목 삭제
                 document.getElementById('btn-delete-stock').addEventListener('click', function() {
                     const keys = Object.keys(appState.stocks);
-                    if (keys.length <= 1) {
-                        showToast('⚠️ 최소 1개 이상의 종목은 유지되어야 합니다.');
-                        return;
-                    }
+                    if (keys.length <= 1) return showToast('⚠️ 최소 1개 이상의 종목은 유지되어야 합니다.');
                     const delName = appState.stocks[appState.currentStockKey].name;
                     delete appState.stocks[appState.currentStockKey];
                     delete appState.userInputs[appState.currentStockKey];
-                    const nextKey = Object.keys(appState.stocks)[0];
-                    selectStock(nextKey);
+                    selectStock(Object.keys(appState.stocks)[0]);
                     showToast('🗑️ "' + delName + '" 종목이 삭제되었습니다.');
                 });
 
-                // 설정 링크 공유
                 document.getElementById('btn-share-link').addEventListener('click', function() {
                     try {
                         const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(appState))));
                         const shareUrl = window.location.origin + window.location.pathname + '?s=' + encoded;
-                        const tempInput = document.createElement('input');
-                        tempInput.value = shareUrl;
-                        document.body.appendChild(tempInput);
-                        tempInput.select();
+                        const temp = document.createElement('input');
+                        temp.value = shareUrl;
+                        document.body.appendChild(temp);
+                        temp.select();
                         document.execCommand('copy');
-                        document.body.removeChild(tempInput);
-                        showToast('🔗 현재 설정과 종목이 담긴 공유 링크가 복사되었습니다!');
-                    } catch (e) {
-                        showToast('⚠️ 링크 생성 중 오류가 발생했습니다.');
-                    }
+                        document.body.removeChild(temp);
+                        showToast('🔗 공유 링크가 복사되었습니다!');
+                    } catch (e) {}
                 });
 
-                // 기본값 초기화
                 document.getElementById('btn-reset-data').addEventListener('click', function() {
                     localStorage.removeItem(STORAGE_KEY);
                     window.history.replaceState({}, document.title, window.location.pathname);
                     appState.stocks = JSON.parse(JSON.stringify(DEFAULT_STOCKS));
-                    appState.currentStockKey = 'LS';
-                    selectStock('LS');
-                    showToast('↺ 모든 종목과 설정이 초기 기본값으로 복원되었습니다.');
+                    selectStock(Object.keys(appState.stocks)[0]);
+                    showToast('↺ 기본값으로 초기화되었습니다.');
                 });
 
-                // JSON 백업 및 복원 모달 이벤트
                 const jsonModal = document.getElementById('json-backup-modal');
                 const jsonTextarea = document.getElementById('json-data-textarea');
-
                 document.getElementById('btn-json-backup').addEventListener('click', function() {
                     jsonTextarea.value = JSON.stringify(appState, null, 2);
                     jsonModal.classList.remove('hidden');
                 });
-
-                document.getElementById('btn-close-json-modal').addEventListener('click', function() {
-                    jsonModal.classList.add('hidden');
-                });
-
+                document.getElementById('btn-close-json-modal').addEventListener('click', function() { jsonModal.classList.add('hidden'); });
                 document.getElementById('btn-copy-json').addEventListener('click', function() {
                     jsonTextarea.select();
-                    try {
-                        document.execCommand('copy');
-                        showToast('📋 JSON 백업 데이터가 클립보드에 복사되었습니다.');
-                    } catch (e) {
-                        showToast('⚠️ 복사에 실패했습니다. 직접 선택해 복사해 주세요.');
-                    }
+                    document.execCommand('copy');
+                    showToast('📋 JSON 데이터가 복사되었습니다.');
                 });
-
                 document.getElementById('btn-download-json').addEventListener('click', function() {
-                    try {
-                        const blob = new Blob([jsonTextarea.value], { type: 'application/json' });
-                        const url = URL.createObjectURL(blob);
-                        const a = document.createElement('a');
-                        a.href = url;
-                        a.download = 'trading_scenario_backup.json';
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                        URL.revokeObjectURL(url);
-                        showToast('⬇️ 백업 JSON 파일이 다운로드되었습니다.');
-                    } catch (e) {
-                        showToast('⚠️ 파일 다운로드 중 오류가 발생했습니다.');
-                    }
+                    const blob = new Blob([jsonTextarea.value], { type: 'application/json' });
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(blob);
+                    a.download = 'trading_scenario_backup.json';
+                    a.click();
                 });
-
                 document.getElementById('btn-import-json').addEventListener('click', function() {
                     try {
                         const parsed = JSON.parse(jsonTextarea.value);
-                        if (!parsed || typeof parsed !== 'object' || !parsed.stocks || Object.keys(parsed.stocks).length === 0) {
-                            showToast('⚠️ 올바른 종목 시나리오 JSON 형식이 아닙니다.');
-                            return;
+                        if (parsed && parsed.stocks) {
+                            appState = parsed;
+                            saveState();
+                            selectStock(appState.currentStockKey);
+                            jsonModal.classList.add('hidden');
+                            showToast('✅ JSON 데이터를 불러왔습니다.');
                         }
-                        appState.stocks = parsed.stocks;
-                        appState.userInputs = parsed.userInputs || {};
-                        appState.currentStockKey = (parsed.currentStockKey && parsed.stocks[parsed.currentStockKey])
-                            ? parsed.currentStockKey
-                            : Object.keys(parsed.stocks)[0];
-                        saveState();
-                        selectStock(appState.currentStockKey);
-                        jsonModal.classList.add('hidden');
-                        showToast('✅ JSON 데이터를 성공적으로 불러왔습니다!');
-                    } catch (e) {
-                        showToast('⚠️ JSON 문법 오류입니다. 형식을 다시 확인해 주세요.');
-                    }
+                    } catch (e) { showToast('⚠️ JSON 형식 오류입니다.'); }
                 });
             }
 
-            // DOM 로드 완료 후 안전하게 실행
             window.addEventListener('DOMContentLoaded', function() {
                 loadState();
                 initEvents();
