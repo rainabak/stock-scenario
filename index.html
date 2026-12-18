@@ -921,6 +921,35 @@
                         '조정 시 20일선(43,302원)·120일선(42,013원) 지지력 체크',
                         '기준가 40,500원 이탈 시 기계적 손절 원칙 준수'
                     ]
+                },
+                ENKI: {
+                    name: '엔키화이트햇',
+                    code: '0091L0',
+                    isHolding: false,
+                    horizonLabel: '테마/신규상장주 · 오펜시브 시큐리티',
+                    tag: '사이버보안(OFFen PT·ASM) · 12.17 종가 81,500원 (공모가 16,500원 / 52주 최고 89,000원)',
+                    closeDateLabel: '12/17 종가 기준',
+                    closePrice: 81500,
+                    closeChange: '12/18 장중 77k~87k',
+                    stop: 55100,
+                    entryMin: 68000,
+                    entryMax: 72000,
+                    t1: 89000,
+                    t2: 105000,
+                    stopDesc: '약세 시나리오(55,000원) 및 상장 첫날 종가(55,100원) 이탈 시 멀티플 회귀 경고.',
+                    entryDesc: '기본 시나리오(75,000원) 하단인 68,000~72,000원 지지선 및 수급 안정화 구간.',
+                    t1Desc: '상장 이후 52주 최고가(89,000원) 전고점 돌파 및 안착 테스트 1차 목표.',
+                    t2Desc: '강세 시나리오(4Q 호실적 + OFFen ASM SaaS 가속) 10만 원 라운드피겨 돌파 목표.',
+                    rrStyle: '신규상장주 변동성 스윙',
+                    rrWeight: '계좌 내 10% 이하',
+                    scenA: '[강세 25% · 목표 105,000원] 4Q 공공·금융 대형 수주 및 구독형 OFFen ASM 매출 확대 확인 시 전고점(89,000원) 안착 후 10만 원 부근 분할 익절합니다.',
+                    scenB: '[기본 50% · 목표 75,000원] 상장 초기 수급 쏠림 진정 및 2027.01.11(1개월 확약)·03.11(3개월 보호예수 7.4%) 소화 과정 진입 시 68,000~72,000원 지지 확인 후 분할 접근합니다.',
+                    scenC: '[약세 25% · 목표 55,000원] 동종 보안주(안랩·지니언스 PER 25~30배) 대비 고평가(26E PER ~210배) 부담 및 오버행 출회로 상장 첫날 종가(55,100원) 이탈 시 보수적으로 청산·관망합니다.',
+                    checklist: [
+                        '2025년 매출 141.8억(OPM 24.5%) · 26.3Q 누적 115억(+95.6%) 실적 성장 지속 여부 확인',
+                        '2027-01-11(1개월 확약 해제) 및 2027-03-11(3개월 보호예수 해제, 유통비율 52.2%) 일정 체크',
+                        '단기 급등 추격 자제 및 68,000~72,000원 지지선 확인 후 분할 진입 준수'
+                    ]
                 }
             };
 
@@ -935,7 +964,8 @@
                     DOOSAN: { avgPrice: 575000, shares: 10, investAmount: 5000000, entryBasis: 'entry', checks: {} },
                     CELL: { avgPrice: 211000, shares: 20, investAmount: 5000000, entryBasis: 'entry', checks: {} },
                     TCC: { avgPrice: 10800, shares: 300, investAmount: 3000000, entryBasis: 'entry', checks: {} },
-                    TLB: { avgPrice: 42500, shares: 100, investAmount: 5000000, entryBasis: 'entry', checks: {} }
+                    TLB: { avgPrice: 42500, shares: 100, investAmount: 5000000, entryBasis: 'entry', checks: {} },
+                    ENKI: { avgPrice: 70000, shares: 50, investAmount: 3000000, entryBasis: 'entry', checks: {} }
                 }
             };
 
@@ -981,6 +1011,7 @@
                             appState.stocks = Object.assign({}, DEFAULT_STOCKS, parsed.stocks);
                             appState.stocks.LS = Object.assign({}, DEFAULT_STOCKS.LS);
                             appState.stocks.TLB = Object.assign({}, DEFAULT_STOCKS.TLB);
+                            appState.stocks.ENKI = Object.assign({}, DEFAULT_STOCKS.ENKI);
                             appState.userInputs = Object.assign({}, appState.userInputs, parsed.userInputs || {});
                             if (parsed.currentStockKey && appState.stocks[parsed.currentStockKey]) {
                                 appState.currentStockKey = parsed.currentStockKey;
